@@ -2182,14 +2182,14 @@ async function loadSample(){
     if(food) mediaMap.set("img-2024-lunch.jpg",{url:URL.createObjectURL(food),name:"IMG-2024-lunch.jpg",size:food.size,kind:"image",blob:food});
     if(sticker) mediaMap.set("stk-2024-smiley.webp",{url:URL.createObjectURL(sticker),name:"STK-2024-smiley.webp",size:sticker.size,kind:"sticker",blob:sticker});
     /* ---- Demo chat: two best friends from a village near Anand, Gujarat ----
-       Jay Patel (Vasad gam) and Hardik Patel (gamda no j mitra), chatting
+       Ajay Parmar (Vasad gam) and Kunjan Thakor (gamda no j mitra), chatting
        from 1 Jan 2024 to Dec 2026 — 5,000+ messages. The conversation is
        generated from many small everyday threads (khetar, varsad, cricket,
        college, paisa, lagan, festivals) so it reads like a real, lived-in
        Gujarati / Gujlish boys' chat, with birthdays, sorrys and thank-yous
        woven in where they naturally belong. Deterministic seed: the same
        chat is produced every time the sample is loaded. */
-    var JAY="Jay Patel", HARDIK="Hardik Patel";
+    var AJAY="Ajay Parmar", KUNJAN="Kunjan Thakor";
     var _seed=20240101;
     function rnd(){ _seed|=0; _seed=_seed+0x6D2B79F5|0; var t=Math.imul(_seed^_seed>>>15,1|_seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }
     function ri(a,b){ return a+Math.floor(rnd()*(b-a+1)); }
@@ -2222,8 +2222,8 @@ async function loadSample(){
     function specialThread(key){
       if(key==="01-01") return [[0,"Happy New Year bhai 🎉🥳"],[0,"Nava varas ni khub khub shubhkamna"],[1,"Happy New Year bhai! Tane pan khub shubhkamna 🎊"],[1,"Aa varas badha mate saru jay, e j prarthana 🙏"],[0,"Aa varse pak saaro thay ane badha ghare khush rahe"],[1,"Ha bhai, mahenat kari shu, bhagwan sathe chhe"],[0,"Aaje gam ma badha ne malvanu chhe, tu aavje"],[1,"Ha aavu chhu, male chhe 👍"]];
       if(key==="01-14") return [[0,"Happy Uttarayan bhai 🪁"],[1,"Happy Uttarayan! Aaje dhaba par patang chagavie"],[0,"Ha, dori lai ne aavu chhu, undhiyu pan khavanu chhe 😋"],[1,"Patang kaapva ma aaje maja aavshe, sambhal je dori thi"],[0,"Bapor pachhi badha mitro bhega thavana chhe"],[1,"Saras, hu pan aavu chhu, til gud leta aavje"]];
-      if(key==="03-15") return [[1,"Happy Birthday bhai 🎂🎉🎈"],[1,"Happy Birthday Jay! Janmadivas ni khub khub badhai"],[1,"Bhagwan tane lambi umar ane sari tandurasti aape 🙏"],[0,"Thank you bhai, thank you so much ❤️"],[0,"Tari shubhkamna j mari mate moti gift chhe"],[1,"Gift pachhi, aaje party aapvi padshe bhai 😄"],[1,"Cake kapie sanje, badha mitro ne bolav"],[0,"Ha pakku, sanje 7 vagye gam na chora pase badha aavo"],[0,"Cake hu lai aavish, tame badha samay par aavi jajo"],[1,"Hu badhane phone kari dau chhu, party joradar thashe 🎉"],[0,"Thank you bhai badhi taiyari mate, tu best chhe"],[1,"Are bhai no birthday hoy ne taiyari na karu? Aavu chhu hu"]];
-      if(key==="08-28") return [[0,"Happy Birthday bhai 🎂🎉"],[0,"Happy Birthday Hardik! Janmadivas ni dil thi badhai"],[0,"Tu maro bhai j nahi, maro saathi chhe darek sukha dukh ma 🙏"],[1,"Thank you bhai, thank you ❤️"],[1,"Tara shabdo thi j divas bani gayo maro"],[0,"Aaje sanje party nakki, cake ane nasto mari taraf thi"],[0,"Badha mitro ne bolavi didha chhe, 7 vagye aavi ja"],[1,"Wah bhai, hu taiyar chhu, maja aavshe aaje 🎉"],[1,"Thank you far thi bhai, aatlu badhu karva mate"],[0,"Bhaibandh ma thank you na hoy, pan tari party to leshu j 😄"],[1,"Ha ha, pakku bhai, male chhe sanje"]];
+      if(key==="03-15") return [[1,"Happy Birthday bhai 🎂🎉🎈"],[1,"Happy Birthday Ajay! Janmadivas ni khub khub badhai"],[1,"Bhagwan tane lambi umar ane sari tandurasti aape 🙏"],[0,"Thank you bhai, thank you so much ❤️"],[0,"Tari shubhkamna j mari mate moti gift chhe"],[1,"Gift pachhi, aaje party aapvi padshe bhai 😄"],[1,"Cake kapie sanje, badha mitro ne bolav"],[0,"Ha pakku, sanje 7 vagye gam na chora pase badha aavo"],[0,"Cake hu lai aavish, tame badha samay par aavi jajo"],[1,"Hu badhane phone kari dau chhu, party joradar thashe 🎉"],[0,"Thank you bhai badhi taiyari mate, tu best chhe"],[1,"Are bhai no birthday hoy ne taiyari na karu? Aavu chhu hu"]];
+      if(key==="08-28") return [[0,"Happy Birthday bhai 🎂🎉"],[0,"Happy Birthday Kunjan! Janmadivas ni dil thi badhai"],[0,"Tu maro bhai j nahi, maro saathi chhe darek sukha dukh ma 🙏"],[1,"Thank you bhai, thank you ❤️"],[1,"Tara shabdo thi j divas bani gayo maro"],[0,"Aaje sanje party nakki, cake ane nasto mari taraf thi"],[0,"Badha mitro ne bolavi didha chhe, 7 vagye aavi ja"],[1,"Wah bhai, hu taiyar chhu, maja aavshe aaje 🎉"],[1,"Thank you far thi bhai, aatlu badhu karva mate"],[0,"Bhaibandh ma thank you na hoy, pan tari party to leshu j 😄"],[1,"Ha ha, pakku bhai, male chhe sanje"]];
       if(key==="diwali") return [[0,"Happy Diwali bhai 🪔✨"],[1,"Happy Diwali! Tane ane tara parivar ne khub shubhkamna 🪔"],[0,"Ghare mithai banavi chhe, aavje khava"],[1,"Ha aavu chhu, fatakda pan fodie sanje 🎆"],[0,"Nana chhokara nu dhyan rakhje fatakda fodta"],[1,"Ha bhai, sambhali ne j fodishu, tu pan aavje jaldi"]];
       if(key==="bestu") return [[0,"Nutan Varshabhinandan bhai 🙏"],[1,"Saal Mubarak bhai! Nava varse badha ne pranam"],[0,"Mota ne pag e lagva gam ma farvanu chhe aaje"],[1,"Ha hu pan badha ne malva javano chhu, pachhi male chhe"],[0,"Aa varas badha mate shubh rahe 🙏"],[1,"Ha bhai, evi j asha rakhi e"]];
       if(key==="holi") return [[0,"Happy Holi bhai 🎨"],[1,"Happy Holi! Rang lai ne aavu chhu, taiyar reje 😄"],[0,"Ha aav, pan pelu kaheje, kapda ju na peher to 😂"],[1,"Gam ma badha bhega thai ne Holi ramvana chhe"],[0,"Saras, maja aavshe, paani ochhu bagadje pan"],[1,"Ok bhai, male chhe savaare 👍"]];
@@ -2244,7 +2244,7 @@ async function loadSample(){
       return null;
     }
     var raw=[];
-    raw.push({date:new Date(2024,0,1,8,0), sender:null, system:true, text:"Messages and calls are end-to-end encrypted. (Sample data — a demo conversation between two friends, Jay Patel and Hardik Patel from near Anand, Gujarat, Jan 2024 – Dec 2026. Not a real export.)"});
+    raw.push({date:new Date(2024,0,1,8,0), sender:null, system:true, text:"Messages and calls are end-to-end encrypted. (Sample data — a demo conversation between two friends, Ajay Parmar and Kunjan Thakor from near Anand, Gujarat, Jan 2024 – Dec 2026. Not a real export.)"});
     var start=new Date(2024,0,1), end=new Date(2026,11,8);
     for(var day=new Date(start); day<=end; day.setDate(day.getDate()+1)){
       var d=new Date(day), sk=specialKeyFor(d), sp=sk?specialThread(sk):null;
@@ -2252,37 +2252,37 @@ async function loadSample(){
       var hour=ri(6,9), min=ri(0,50);
       var target=ri(3,9); if(sp) target=Math.max(target,sp.length+ri(0,4)); if(maybe(0.12)) target+=ri(4,9);
       var made=0;
-      if(sp){ for(var si=0;si<sp.length;si++){ min+=ri(1,9); if(min>=60){min-=60;hour++;} raw.push({date:new Date(d.getFullYear(),d.getMonth(),d.getDate(),hour,min), sender:sp[si][0]===0?JAY:HARDIK, text:sp[si][1]}); made++; } hour+=ri(1,3); min=ri(0,40); }
+      if(sp){ for(var si=0;si<sp.length;si++){ min+=ri(1,9); if(min>=60){min-=60;hour++;} raw.push({date:new Date(d.getFullYear(),d.getMonth(),d.getDate(),hour,min), sender:sp[si][0]===0?AJAY:KUNJAN, text:sp[si][1]}); made++; } hour+=ri(1,3); min=ri(0,40); }
       var guard=0;
       while(made<target&&guard++<6){
         var fn=(d.getMonth()===5||d.getMonth()===6||d.getMonth()===11||d.getMonth()===0)&&maybe(0.22)?function(){return threadSeasons(d.getMonth());}:pk(TOPICS);
         var th=fn(); hour+=ri(0,2); if(hour>22){hour=22;min=ri(10,45);}
-        for(var ti=0;ti<th.length;ti++){ min+=ri(1,14); if(min>=60){min-=60;hour++; if(hour>23) hour=23;} raw.push({date:new Date(d.getFullYear(),d.getMonth(),d.getDate(),hour,Math.min(min,59)), sender:th[ti][0]===0?JAY:HARDIK, text:th[ti][1]}); made++; }
+        for(var ti=0;ti<th.length;ti++){ min+=ri(1,14); if(min>=60){min-=60;hour++; if(hour>23) hour=23;} raw.push({date:new Date(d.getFullYear(),d.getMonth(),d.getDate(),hour,Math.min(min,59)), sender:th[ti][0]===0?AJAY:KUNJAN, text:th[ti][1]}); made++; }
         hour+=ri(1,3); min=ri(0,45);
       }
     }
     /* Top up to safely pass 5,000 with extra evening chats in late 2026 if needed */
     var extraDay=new Date(2026,9,1);
-    while(raw.length<5300&&extraDay<=end){ var th2=pk(TOPICS)(); var hh=ri(19,21), mm2=ri(0,40); for(var ei=0;ei<th2.length;ei++){ mm2+=ri(2,11); if(mm2>=60){mm2-=60;hh++;} raw.push({date:new Date(extraDay.getFullYear(),extraDay.getMonth(),extraDay.getDate(),Math.min(hh,23),Math.min(mm2,59)), sender:th2[ei][0]===0?JAY:HARDIK, text:th2[ei][1]}); } extraDay.setDate(extraDay.getDate()+ri(1,3)); }
+    while(raw.length<5300&&extraDay<=end){ var th2=pk(TOPICS)(); var hh=ri(19,21), mm2=ri(0,40); for(var ei=0;ei<th2.length;ei++){ mm2+=ri(2,11); if(mm2>=60){mm2-=60;hh++;} raw.push({date:new Date(extraDay.getFullYear(),extraDay.getMonth(),extraDay.getDate(),Math.min(hh,23),Math.min(mm2,59)), sender:th2[ei][0]===0?AJAY:KUNJAN, text:th2[ei][1]}); } extraDay.setDate(extraDay.getDate()+ri(1,3)); }
     raw.sort(function(a,b){ return a.date-b.date; });
     /* A few photo / sticker moments, using the generated sample media */
     function addMedia(dt, sender, text, file){ raw.push({date:dt, sender:sender, text:text, mediaFile:file}); }
-    addMedia(new Date(2024,5,18,18,42), HARDIK, "IMG-2024-sunset.jpg (file attached)", "IMG-2024-sunset.jpg");
-    raw.push({date:new Date(2024,5,18,18,44), sender:JAY, text:"Wah bhai, khetar pase suraj aathme e drashya mast chhe 🌇"});
-    addMedia(new Date(2025,2,15,13,20), JAY, "IMG-2024-lunch.jpg (file attached)", "IMG-2024-lunch.jpg");
-    raw.push({date:new Date(2025,2,15,13,22), sender:HARDIK, text:"Birthday nu jaman mast hatu bhai, thank you far thi 😋"});
-    if(sticker){ addMedia(new Date(2025,7,28,20,15), JAY, "STK-2024-smiley.webp (file attached)", "STK-2024-smiley.webp"); }
-    raw.push({date:new Date(2026,11,8,21,5), sender:JAY, text:"Bhai, 2024 thi aaje sudhi ketli badhi vaato thai aapdi"});
-    raw.push({date:new Date(2026,11,8,21,7), sender:HARDIK, text:"Ha bhai, khetar, cricket, varsad, badhu aam j chaltu rahe"});
-    raw.push({date:new Date(2026,11,8,21,9), sender:JAY, text:"Sorry pan kidhu, thank you pan kidhu, pan dosti evi j rahi ❤️"});
-    raw.push({date:new Date(2026,11,8,21,11), sender:HARDIK, text:"E j to khasi bhaibandh chhe bhai. Kal male chhe, good night 🌙"});
+    addMedia(new Date(2024,5,18,18,42), KUNJAN, "IMG-2024-sunset.jpg (file attached)", "IMG-2024-sunset.jpg");
+    raw.push({date:new Date(2024,5,18,18,44), sender:AJAY, text:"Wah bhai, khetar pase suraj aathme e drashya mast chhe 🌇"});
+    addMedia(new Date(2025,2,15,13,20), AJAY, "IMG-2024-lunch.jpg (file attached)", "IMG-2024-lunch.jpg");
+    raw.push({date:new Date(2025,2,15,13,22), sender:KUNJAN, text:"Birthday nu jaman mast hatu bhai, thank you far thi 😋"});
+    if(sticker){ addMedia(new Date(2025,7,28,20,15), AJAY, "STK-2024-smiley.webp (file attached)", "STK-2024-smiley.webp"); }
+    raw.push({date:new Date(2026,11,8,21,5), sender:AJAY, text:"Bhai, 2024 thi aaje sudhi ketli badhi vaato thai aapdi"});
+    raw.push({date:new Date(2026,11,8,21,7), sender:KUNJAN, text:"Ha bhai, khetar, cricket, varsad, badhu aam j chaltu rahe"});
+    raw.push({date:new Date(2026,11,8,21,9), sender:AJAY, text:"Sorry pan kidhu, thank you pan kidhu, pan dosti evi j rahi ❤️"});
+    raw.push({date:new Date(2026,11,8,21,11), sender:KUNJAN, text:"E j to khasi bhaibandh chhe bhai. Kal male chhe, good night 🌙"});
     raw.sort(function(a,b){ return a.date-b.date; });
     var msgs=raw.map(function(r){ return { id:++msgSeq, date:r.date, sender:r.sender||null, text:r.text, system:!!r.system, mediaFile:r.mediaFile||null, mediaMissing:false }; });
-    var c={ id:++chatSeq, title:"Hardik Patel (sample)", messages:msgs, participants:[JAY,HARDIK], media:mediaMap, me:JAY, fileName:"sample", isSample:true };
+    var c={ id:++chatSeq, title:"Kunjan Thakor (sample)", messages:msgs, participants:[AJAY,KUNJAN], media:mediaMap, me:AJAY, fileName:"sample", isSample:true };
     chats.unshift(c);
     view[c.id]={ from:Math.max(0,msgs.length-300), sender:"", matches:[], mIdx:-1, q:"" };
     renderChatList(); updateSideSub(); openChat(c.id,true);
-    toast("Sample chat loaded — "+msgs.length.toLocaleString()+" messages between Jay and Hardik (Anand, Gujarat), Jan 2024 to Dec 2026. Your “me” is Jay Patel; change it in Chat info.");
+    toast("Sample chat loaded — "+msgs.length.toLocaleString()+" messages between Ajay and Kunjan (Anand, Gujarat), Jan 2024 to Dec 2026. Your “me” is Ajay Parmar; change it in Chat info.");
   } finally { setBusy(false); }
 }
 function clearAll(){
