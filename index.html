@@ -245,6 +245,13 @@
       .me-picker .who{ padding:.42rem .85rem; border-radius:99px; border:1px solid var(--line); background:rgba(255,255,255,.05);
         color:var(--txt); font-weight:800; cursor:pointer; min-height:2.4rem; }
       .me-picker .who.on{ background:var(--grad); border-color:transparent; box-shadow:0 6px 18px rgba(139,92,246,.45); }
+      .me-picker{ animation:pickerIn .25s ease both; }
+      @keyframes pickerIn{ from{ opacity:0; transform:translateY(-5px);} to{ opacity:1; transform:none;} }
+      .me-picker.collapsed{ cursor:pointer; padding-top:.42rem; padding-bottom:.42rem; }
+      .me-picker.collapsed:hover{ background:rgba(139,92,246,.15); }
+      .me-tab-name{ background:var(--grad); color:#fff; padding:.22rem .75rem; border-radius:99px; font-size:.84rem; box-shadow:0 5px 16px rgba(139,92,246,.4); }
+      .me-tab-hint{ margin-left:auto; display:inline-flex; align-items:center; gap:.3rem; font-size:.78rem; color:var(--dim2); font-weight:800; }
+      .me-tab-hint svg{ width:14px; height:14px; }
 
       .find-bar{ display:flex; align-items:center; gap:.45rem; padding:.6rem .8rem; border-bottom:1px solid var(--line); background:rgba(7,8,22,.6); }
       .find-bar input{ flex:1; min-width:0; padding:.6rem .8rem; border-radius:12px; background:rgba(255,255,255,.06); border:1px solid var(--line);
@@ -386,6 +393,23 @@
       .info-item b{ font-size:.88rem; display:block; }
       .info-item span{ font-size:.76rem; color:var(--dim); font-weight:600; overflow-wrap:anywhere; }
       .gal-tabs{ display:flex; gap:.45rem; flex-wrap:wrap; margin:.1rem 0 .85rem; }
+      .gal-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(100px,1fr)); gap:.45rem; margin-bottom:1rem; }
+      .gal-cell{ position:relative; aspect-ratio:1/1; border-radius:14px; overflow:hidden; border:1px solid var(--line);
+        background:rgba(255,255,255,.05); cursor:pointer; padding:0; min-height:0; color:var(--txt); }
+      .gal-cell img, .gal-cell video{ width:100%; height:100%; object-fit:cover; display:block; background:#0a0c1e; }
+      .gal-cell .gc-ph{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--cyan); }
+      .gal-cell .gc-ph svg{ width:30px; height:30px; opacity:.85; }
+      .gal-cell .gc-cap{ position:absolute; left:0; right:0; bottom:0; padding:1.1rem .45rem .35rem; font-size:.62rem; font-weight:700;
+        line-height:1.3; text-align:left; color:#fff; background:linear-gradient(180deg, transparent, rgba(3,4,10,.72));
+        white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+      .play-badge{ position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:44px; height:44px; border-radius:50%;
+        background:rgba(5,6,15,.55); border:1px solid rgba(255,255,255,.35); color:#fff; display:flex; align-items:center; justify-content:center; }
+      .play-badge svg{ width:20px; height:20px; margin-left:2px; }
+      .gal-cell .play-badge{ width:38px; height:38px; }
+      .gal-cell .play-badge svg{ width:17px; height:17px; }
+      .media-pic{ display:block; position:relative; width:216px; max-width:100%; border-radius:12px; overflow:hidden; cursor:pointer; }
+      .media-pic img, .media-pic video{ width:100%; height:158px; object-fit:cover; display:block; background:#0a0c1e; }
+      .media-big{ width:100%; max-height:62dvh; object-fit:contain; border-radius:16px; background:#05060f; display:block; margin-bottom:1rem; }
       .gal-tab .cnt{ opacity:.72; font-weight:700; font-size:.8em; margin-left:.15rem; }
       .sheet h3{ font-family:ui-rounded,"Avenir Next","Trebuchet MS",system-ui,sans-serif; font-size:1rem; margin:1.1rem 0 .6rem; }
       .sheet h3:first-of-type{ margin-top:.2rem; }
@@ -423,6 +447,7 @@
       body[data-theme="light"] .stat-cell, body[data-theme="light"] .info-item, body[data-theme="light"] .gr-item, body[data-theme="light"] .opt{ background:rgba(255,255,255,.55); }
       body[data-theme="light"] .pane{ background:radial-gradient(700px 380px at 85% -5%, rgba(139,92,246,.16), transparent 60%), radial-gradient(560px 320px at 0% 110%, rgba(34,211,238,.13), transparent 60%), #e8ecf7; }
       body[data-theme="light"] .me-picker{ background:rgba(139,92,246,.1); }
+      body[data-theme="light"] .gal-cell{ background:rgba(255,255,255,.55); }
       body[data-theme="light"] .me-picker .who{ background:rgba(255,255,255,.6); }
       body[data-theme="light"] .ba-toggle{ background:rgba(255,255,255,.6); }
       body[data-theme="light"] .ba-toggle button.on{ color:#fff; }
@@ -995,10 +1020,32 @@
       var box = $("msgs"); box.scrollTop = box.scrollHeight;
     }
 
+    var mePickerOpenFor = null;
     function renderMePicker(chat){
       var bar = $("me-picker");
-      if(chat.kind !== "import" || chat.participants.length < 2){ bar.classList.add("hidden"); bar.innerHTML = ""; return; }
+      if(chat.kind !== "import" || chat.participants.length < 2){
+        bar.classList.add("hidden"); bar.innerHTML = "";
+        bar.classList.remove("collapsed"); bar.onclick = null; bar.onkeydown = null;
+        bar.removeAttribute("role"); bar.removeAttribute("tabindex");
+        return;
+      }
       bar.classList.remove("hidden");
+      var expanded = !chat.meChosen || mePickerOpenFor === chat.id;
+      if(!expanded){
+        /* chosen — fold away into a slim tab at the top of the chat */
+        bar.classList.add("collapsed");
+        bar.setAttribute("role", "button");
+        bar.setAttribute("tabindex", "0");
+        bar.setAttribute("aria-label", "You are " + chat.me + ". Tap to change which side is you.");
+        bar.innerHTML = '<span>You are</span><span class="me-tab-name">' + esc(chat.me) + '</span>' +
+          '<span class="me-tab-hint">Change<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>';
+        bar.onclick = function(){ mePickerOpenFor = chat.id; renderMePicker(chat); };
+        bar.onkeydown = function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); mePickerOpenFor = chat.id; renderMePicker(chat); } };
+        return;
+      }
+      bar.classList.remove("collapsed");
+      bar.removeAttribute("role"); bar.removeAttribute("tabindex"); bar.removeAttribute("aria-label");
+      bar.onclick = null; bar.onkeydown = null;
       var html = "<span>Which side is you?</span>";
       chat.participants.slice(0, 8).forEach(function(p){
         html += '<button type="button" class="who' + (chat.me === p ? " on" : "") + '" data-who="' + esc(p) + '">' + esc(p) + '</button>';
@@ -1007,6 +1054,8 @@
       Array.prototype.forEach.call(bar.querySelectorAll(".who"), function(b){
         b.addEventListener("click", function(){
           chat.me = b.getAttribute("data-who");
+          chat.meChosen = true;
+          mePickerOpenFor = null;
           if(chat.participants.length === 2) chat.name = chat.participants.filter(function(p){ return p !== chat.me; })[0] || chat.name;
           openChat(chat.id);
         });
@@ -1020,6 +1069,7 @@
     var DOC_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>';
     var STICKER_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg>';
     var LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+    var PLAY_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
     function iconForKind(k){
       if(k === "video") return VIDEO_ICON;
       if(k === "audio") return AUDIO_ICON;
@@ -1032,7 +1082,14 @@
       var cls = m.type === "system" ? "sys-chip" : ("msg " + (out ? "out" : "in"));
       var body;
       if(m.type === "media"){
-        body = '<span class="media-tile" data-media-idx="' + idx + '" role="button" title="Preview"><span class="mt-ic">' + MEDIA_ICON + '</span><span><b>' + kindLabel(m) + '</b><span>' + (m.text && m.text !== kindLabel(m) ? esc(m.text) + " · " : "") + 'Tap to preview</span></span></span>';
+        var mk = m.kind || "photo";
+        if(m.url && (mk === "photo" || mk === "sticker")){
+          body = '<span class="media-pic" data-media-idx="' + idx + '" role="button" title="Preview"><img src="' + m.url + '" alt="' + esc(kindLabel(m)) + '" loading="lazy" /></span>';
+        } else if(m.url && mk === "video"){
+          body = '<span class="media-pic" data-media-idx="' + idx + '" role="button" title="Preview"><video src="' + m.url + '" preload="metadata" muted playsinline></video><span class="play-badge">' + PLAY_ICON + '</span></span>';
+        } else {
+          body = '<span class="media-tile" data-media-idx="' + idx + '" role="button" title="Preview"><span class="mt-ic">' + iconForKind(mk) + '</span><span><b>' + kindLabel(m) + '</b><span>' + (m.text && m.text !== kindLabel(m) ? esc(m.text) + " · " : "") + 'Tap to preview</span></span></span>';
+        }
       } else {
         body = esc(m.text);
         body = body.replace(/(https?:\/\/[^\s<]+|www\.[^\s<]+)/g, function(u){
@@ -1228,7 +1285,7 @@
       if(!$("view-app").classList.contains("hidden")) toast(msg);
       else err.textContent = msg;
     }
-    function finishImport(text, sourceName, mediaCount){
+    function finishImport(text, sourceName, mediaCount, mediaUrls){
       var err = $("dz-error");
       try{
         var msgs = parseExport(text);
@@ -1248,22 +1305,34 @@
           messages: msgs
         };
         if(!nameFromFile && parts.length === 2) chat.name = parts.filter(function(p){ return p !== chat.me; })[0] || parts[0];
+        var attached = 0;
+        if(mediaUrls){
+          msgs.forEach(function(m){
+            if(m.type === "media" && m.text){
+              var u = mediaUrls[String(m.text).split("/").pop().toLowerCase()];
+              if(u){ m.url = u; attached++; }
+            }
+          });
+        }
         chats.unshift(chat);
         showApp();
         renderChatList("");
         openChat(chat.id);
-        if(mediaCount) toast("Imported. The ZIP also held " + mediaCount + " media file" + (mediaCount === 1 ? "" : "s") + " — the chat text is what opens here.");
+        if(mediaCount){
+          if(attached) toast("Imported — " + attached + " photo/video file" + (attached === 1 ? "" : "s") + " from the ZIP now show as thumbnails. Open Chat info → Media gallery to browse them big.");
+          else toast("Imported. The ZIP also held " + mediaCount + " media file" + (mediaCount === 1 ? "" : "s") + " — the chat text is what opens here.");
+        }
       }catch(e){
         importError("Something went wrong reading that file. Try exporting the chat again.");
       }
     }
-    function unzipChatText(buf){
+    function readZipEntries(buf){
       var dv = new DataView(buf), u8 = new Uint8Array(buf);
       var eocd = -1;
       for(var i = buf.byteLength - 22; i >= 0 && i >= buf.byteLength - 22 - 65536; i--){
         if(dv.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
       }
-      if(eocd < 0) return Promise.reject(new Error("bad zip"));
+      if(eocd < 0) return null;
       var count = dv.getUint16(eocd + 10, true), cdOff = dv.getUint32(eocd + 16, true);
       var entries = [], p = cdOff;
       for(var n = 0; n < count; n++){
@@ -1271,31 +1340,61 @@
         var nameLen = dv.getUint16(p + 28, true), extraLen = dv.getUint16(p + 30, true), commentLen = dv.getUint16(p + 32, true);
         entries.push({
           name: new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nameLen)),
-          method: dv.getUint16(p + 10, true), csize: dv.getUint32(p + 20, true), lho: dv.getUint32(p + 42, true)
+          method: dv.getUint16(p + 10, true), csize: dv.getUint32(p + 20, true), usize: dv.getUint32(p + 24, true), lho: dv.getUint32(p + 42, true)
         });
         p += 46 + nameLen + extraLen + commentLen;
       }
-      var txts = entries.filter(function(e){ return /\.txt$/i.test(e.name) && e.name.indexOf("__MACOSX") === -1; });
-      if(!txts.length) return Promise.reject(new Error("no txt in zip"));
-      var mediaCount = entries.length - txts.length;
-      txts.sort(function(a, b){ return b.csize - a.csize; });
-      var e = txts[0], lh = e.lho;
-      var start = lh + 30 + dv.getUint16(lh + 26, true) + dv.getUint16(lh + 28, true);
-      var comp = u8.subarray(start, start + e.csize);
-      if(e.method === 0) return Promise.resolve({ text:new TextDecoder("utf-8").decode(comp), mediaCount:mediaCount });
+      return { dv:dv, u8:u8, entries:entries };
+    }
+    function extractZipEntry(z, e){
+      var lh = e.lho;
+      var start = lh + 30 + z.dv.getUint16(lh + 26, true) + z.dv.getUint16(lh + 28, true);
+      var comp = z.u8.subarray(start, start + e.csize);
+      if(e.method === 0) return Promise.resolve(new Uint8Array(comp));
       if(e.method === 8 && window.DecompressionStream){
         var stream = new Blob([comp]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-        return new Response(stream).arrayBuffer().then(function(ab){
-          return { text:new TextDecoder("utf-8").decode(ab), mediaCount:mediaCount };
-        });
+        return new Response(stream).arrayBuffer().then(function(ab){ return new Uint8Array(ab); });
       }
       return Promise.reject(new Error("unsupported zip compression"));
+    }
+    var MEDIA_MIME = { jpg:"image/jpeg", jpeg:"image/jpeg", png:"image/png", gif:"image/gif", webp:"image/webp", mp4:"video/mp4", mov:"video/quicktime", mp3:"audio/mpeg", opus:"audio/ogg", ogg:"audio/ogg", m4a:"audio/mp4" };
+    function unzipChatText(buf){
+      var z = readZipEntries(buf);
+      if(!z) return Promise.reject(new Error("bad zip"));
+      var txts = z.entries.filter(function(e){ return /\.txt$/i.test(e.name) && e.name.indexOf("__MACOSX") === -1; });
+      if(!txts.length) return Promise.reject(new Error("no txt in zip"));
+      var mediaCount = z.entries.length - txts.length;
+      txts.sort(function(a, b){ return b.csize - a.csize; });
+      return extractZipEntry(z, txts[0]).then(function(bytes){
+        var text = new TextDecoder("utf-8").decode(bytes);
+        /* pull out the photo/video/audio files the chat text actually references,
+           so the gallery can show real thumbnails (capped for very large exports) */
+        var wanted = {};
+        var re = /([^\s\/\\]+\.(?:jpe?g|png|gif|webp|mp4|mov|mp3|opus|ogg|m4a))\s*\(file attached\)/gi, mm;
+        while((mm = re.exec(text)) !== null){ wanted[mm[1].toLowerCase()] = true; }
+        var mediaEntries = z.entries.filter(function(e){
+          var base = e.name.split("/").pop().toLowerCase();
+          return wanted[base] && e.usize > 0 && e.usize <= 26214400;
+        }).slice(0, 240);
+        var urls = {};
+        var chain = Promise.resolve();
+        mediaEntries.forEach(function(e){
+          chain = chain.then(function(){
+            return extractZipEntry(z, e).then(function(b){
+              var base = e.name.split("/").pop();
+              var ext = base.split(".").pop().toLowerCase();
+              urls[base.toLowerCase()] = URL.createObjectURL(new Blob([b], { type: MEDIA_MIME[ext] || "application/octet-stream" }));
+            }).catch(function(){});
+          });
+        });
+        return chain.then(function(){ return { text:text, mediaCount:mediaCount, mediaUrls:urls }; });
+      });
     }
     function importFile(file){
       if(!file) return;
       if(/\.zip$/i.test(file.name)){
         file.arrayBuffer().then(unzipChatText).then(function(res){
-          finishImport(res.text, file.name, res.mediaCount);
+          finishImport(res.text, file.name, res.mediaCount, res.mediaUrls);
         }).catch(function(){
           importError("Couldn't read that ZIP. Make sure it's the .zip WhatsApp gives you from Export chat.");
         });
@@ -1358,20 +1457,43 @@
       }
       $("info-body").innerHTML = html;
 
+      function galCellHTML(m, i){
+        var k = m.kind || "photo";
+        var inner;
+        if(m.url && (k === "photo" || k === "sticker")){
+          inner = '<img src="' + m.url + '" alt="' + esc(kindLabel(m)) + '" loading="lazy" />';
+        } else if(m.url && k === "video"){
+          inner = '<video src="' + m.url + '" preload="metadata" muted playsinline></video>';
+        } else {
+          inner = '<span class="gc-ph">' + iconForKind(k) + '</span>';
+        }
+        var badge = k === "video" ? '<span class="play-badge">' + PLAY_ICON + '</span>' : "";
+        var cap = (m.text && m.text !== kindLabel(m)) ? '<span class="gc-cap">' + esc(m.text) + '</span>' : "";
+        return '<button type="button" class="gal-cell" data-preview="' + i + '" title="' + esc(kindLabel(m)) + ' · ' + esc(m.from) + ' · ' + esc(fmtDay(m.d)) + ', ' + esc(m.t) + '">' + inner + badge + cap + '</button>';
+      }
       function galListHTML(key){
         var idxs = key === "all" ? mediaItems : key === "links" ? linkItems : (byKind[key] || []);
-        var h = '<div class="info-list">';
-        idxs.slice(0, 60).forEach(function(i){
-          var m = chat.messages[i];
-          if(key === "links"){
-            var url = (m.text.match(/(https?:\/\/[^\s]+|www\.[^\s]+)/) || [""])[0];
-            h += '<button type="button" class="info-item" data-jump="' + i + '"><span class="mt-ic">' + LINK_ICON + '</span><span><b>' + esc(url) + '</b><span>' + esc(m.from) + ' · ' + esc(fmtDay(m.d)) + ', ' + esc(m.t) + '</span></span></button>';
-          } else {
-            h += '<button type="button" class="info-item" data-jump="' + i + '"><span class="mt-ic">' + iconForKind(m.kind || "photo") + '</span><span><b>' + kindLabel(m) + (m.text && m.text !== kindLabel(m) ? " — " + esc(m.text) : "") + '</b><span>' + esc(m.from) + ' · ' + esc(fmtDay(m.d)) + ', ' + esc(m.t) + '</span></span></button>';
-          }
-        });
-        h += '</div>';
-        if(idxs.length > 60) h += '<p style="color:var(--dim2); font-weight:600; font-size:.85rem;">Showing the first 60 of ' + idxs.length.toLocaleString("en-IN") + ' — use the filters in the chat to browse the rest.</p>';
+        var grid = key === "all" || key === "photo" || key === "video" || key === "sticker";
+        var cap = grid ? 90 : 60;
+        var h;
+        if(grid){
+          h = '<div class="gal-grid">';
+          idxs.slice(0, cap).forEach(function(i){ h += galCellHTML(chat.messages[i], i); });
+          h += '</div>';
+        } else {
+          h = '<div class="info-list">';
+          idxs.slice(0, cap).forEach(function(i){
+            var m = chat.messages[i];
+            if(key === "links"){
+              var url = (m.text.match(/(https?:\/\/[^\s]+|www\.[^\s]+)/) || [""])[0];
+              h += '<button type="button" class="info-item" data-jump="' + i + '"><span class="mt-ic">' + LINK_ICON + '</span><span><b>' + esc(url) + '</b><span>' + esc(m.from) + ' · ' + esc(fmtDay(m.d)) + ', ' + esc(m.t) + '</span></span></button>';
+            } else {
+              h += '<button type="button" class="info-item" data-jump="' + i + '"><span class="mt-ic">' + iconForKind(m.kind || "photo") + '</span><span><b>' + kindLabel(m) + (m.text && m.text !== kindLabel(m) ? " — " + esc(m.text) : "") + '</b><span>' + esc(m.from) + ' · ' + esc(fmtDay(m.d)) + ', ' + esc(m.t) + '</span></span></button>';
+            }
+          });
+          h += '</div>';
+        }
+        if(idxs.length > cap) h += '<p style="color:var(--dim2); font-weight:600; font-size:.85rem;">Showing the first ' + cap + ' of ' + idxs.length.toLocaleString("en-IN") + ' — use the filters in the chat to browse the rest.</p>';
         return h;
       }
       function wireJumps(scope){
@@ -1379,6 +1501,12 @@
           b.addEventListener("click", function(){
             $("info-overlay").classList.add("hidden");
             jumpToMessage(+b.getAttribute("data-jump"));
+          });
+        });
+        Array.prototype.forEach.call(scope.querySelectorAll("[data-preview]"), function(b){
+          b.addEventListener("click", function(){
+            $("info-overlay").classList.add("hidden");
+            openMediaPreview(+b.getAttribute("data-preview"));
           });
         });
       }
@@ -1402,11 +1530,21 @@
       var chat = getChat(activeId); if(!chat) return;
       var m = chat.messages[idx]; if(!m) return;
       $("media-title").textContent = kindLabel(m);
-      $("media-body").innerHTML =
-        '<div class="info-item" style="cursor:default;"><span class="mt-ic">' + MEDIA_ICON + '</span><span><b>' + esc(m.text || kindLabel(m)) + '</b><span>' +
-        esc(m.from) + ' · ' + esc(fmtDay(m.d)) + ', ' + esc(m.t) + '</span></span></div>' +
-        '<p style="color:var(--dim); font-weight:600; line-height:1.65; margin:1rem 0;">This export was made “Without media”, so the actual file was never included — WhatsApp only kept a note that it was sent. The message itself stays in the chat.</p>' +
-        '<button type="button" class="btn btn-ghost" id="media-show">Show in chat</button>';
+      var k = m.kind || "photo";
+      var big = "";
+      if(m.url && (k === "photo" || k === "sticker")){
+        big = '<img class="media-big" src="' + m.url + '" alt="' + esc(kindLabel(m)) + '" />';
+      } else if(m.url && k === "video"){
+        big = '<video class="media-big" src="' + m.url + '" controls playsinline></video>';
+      } else if(m.url && k === "audio"){
+        big = '<audio controls src="' + m.url + '" style="width:100%; margin-bottom:1rem;"></audio>';
+      }
+      var note = m.url ? "" :
+        '<p style="color:var(--dim); font-weight:600; line-height:1.65; margin:1rem 0;">This export was made “Without media”, so the actual file was never included — WhatsApp only kept a note that it was sent. The message itself stays in the chat.</p>';
+      $("media-body").innerHTML = big +
+        '<div class="info-item" style="cursor:default;"><span class="mt-ic">' + iconForKind(k) + '</span><span><b>' + esc(m.text || kindLabel(m)) + '</b><span>' +
+        esc(m.from) + ' · ' + esc(fmtDay(m.d)) + ', ' + esc(m.t) + '</span></span></div>' + note +
+        '<button type="button" class="btn btn-ghost" id="media-show" style="margin-top:1rem;">Show in chat</button>';
       $("media-show").addEventListener("click", function(){
         $("media-overlay").classList.add("hidden");
         jumpToMessage(idx);
