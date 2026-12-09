@@ -252,6 +252,10 @@
       .me-tab-name{ background:var(--grad); color:#fff; padding:.22rem .75rem; border-radius:99px; font-size:.84rem; box-shadow:0 5px 16px rgba(139,92,246,.4); }
       .me-tab-hint{ margin-left:auto; display:inline-flex; align-items:center; gap:.3rem; font-size:.78rem; color:var(--dim2); font-weight:800; }
       .me-tab-hint svg{ width:14px; height:14px; }
+      .me-hide-btn{ margin-left:auto; display:inline-flex; align-items:center; gap:.3rem; padding:.42rem .85rem; border-radius:99px;
+        border:1px solid var(--line); background:rgba(255,255,255,.05); color:var(--dim); font-weight:800; cursor:pointer; min-height:2.4rem; }
+      .me-hide-btn:hover{ background:rgba(255,255,255,.11); color:var(--txt); }
+      .me-hide-btn svg{ width:14px; height:14px; }
 
       .find-bar{ display:flex; align-items:center; gap:.45rem; padding:.6rem .8rem; border-bottom:1px solid var(--line); background:rgba(7,8,22,.6); }
       .find-bar input{ flex:1; min-width:0; padding:.6rem .8rem; border-radius:12px; background:rgba(255,255,255,.06); border:1px solid var(--line);
@@ -519,31 +523,31 @@
                     <div class="phone-notch"></div>
                     <!-- BEFORE: the raw, jumbled backup file -->
                     <div class="phone-raw" id="phone-before">
-                      <div class="raw-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">WhatsApp Chat with Kunjan Thakor.txt</span></div>
-                      <pre>28/11/2026, 7:01 am - Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them.
-28/11/2026, 7:02 am - <span class="hl">Kunjan Thakor:</span> સવાર સવારમાં વરસાદ ચાલુ થઈ ગયો ભાઈ
-28/11/2026, 7:05 am - <span class="hl">Ajay Parmar:</span> અહીં પણ એવું જ છે, ખેતરમાં પાણી ભરાઈ ગયું હશે
-28/11/2026, 7:06 am - <span class="hl">Kunjan Thakor:</span> હા, બપોરે જઈને જોઈ આવું. તું આવે છે?
-28/11/2026, 7:09 am - <span class="hl">Ajay Parmar:</span> આવું છું, 11 વાગે મળીએ ખેતરે
-28/11/2026, 7:10 am - <span class="hl">Kunjan Thakor:</span> 👍
-29/11/2026, 6:48 pm - <span class="hl">Ajay Parmar:</span> આજે ડેરી પર દૂધનો ભાવ વધ્યો, ખબર છે?
-29/11/2026, 6:52 pm - <span class="hl">Kunjan Thakor:</span> હા સાંભળ્યું, લિટરે 2 રૂપિયા વધ્યા
-01/12/2026, 9:15 am - <span class="hl">Kunjan Thakor:</span> બાઇક પંકચર થઈ ગઈ રસ્તામાં 😤
-01/12/2026, 9:17 am - <span class="hl">Ajay Parmar:</span> ક્યાં છે તું? હું આવું છું
-01/12/2026, 9:45 am - <span class="hl">Ajay Parmar:</span> IMG-20261201-WA0042.jpg (file attached)</pre>
-                      <div class="raw-more">… 8,021 more lines in this file …</div>
+                      <div class="raw-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">WhatsApp Chat with Amit Verma.txt</span></div>
+                      <pre>14/06/2025, 7:01 am - Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them.
+14/06/2025, 7:02 am - <span class="hl">Amit Verma:</span> सुबह-सुबह बारिश शुरू हो गई यार
+14/06/2025, 7:05 am - <span class="hl">Rahul Sharma:</span> यहाँ भी वही हाल है, सड़क पर पानी भर गया होगा
+14/06/2025, 7:06 am - <span class="hl">Amit Verma:</span> हाँ, दोपहर को जाकर देख आऊँगा। तुम आ रहे हो?
+14/06/2025, 7:09 am - <span class="hl">Rahul Sharma:</span> आता हूँ, 11 बजे चाय की दुकान पर मिलते हैं
+14/06/2025, 7:10 am - <span class="hl">Amit Verma:</span> 👍
+14/06/2025, 6:48 pm - <span class="hl">Rahul Sharma:</span> आज मैच देखा? आखिरी ओवर में तो साँस रुक गई थी
+14/06/2025, 6:52 pm - <span class="hl">Amit Verma:</span> देखा! India जीत गई, मज़ा आ गया
+15/06/2025, 9:15 am - <span class="hl">Amit Verma:</span> बाइक पंचर हो गई रास्ते में 😤
+15/06/2025, 9:17 am - <span class="hl">Rahul Sharma:</span> कहाँ हो तुम? मैं आता हूँ
+15/06/2025, 9:45 am - <span class="hl">Rahul Sharma:</span> IMG-20250615-WA0042.jpg (file attached)</pre>
+                      <div class="raw-more" id="raw-more">… 2,412 more lines in this file …</div>
                     </div>
                     <!-- AFTER: the same chat, opened in ChatVault -->
                     <div class="phone-after-wrap hidden" id="phone-after">
                       <div class="mini-head">
-                        <span class="avatar" style="background:linear-gradient(135deg,#0ea5b7,#6366f1);">KT</span>
-                        <div><b>Kunjan Thakor</b><span>online</span></div>
+                        <span class="avatar" style="background:linear-gradient(135deg,#0ea5b7,#6366f1);">AV</span>
+                        <div><b>Amit Verma</b><span>online</span></div>
                       </div>
                       <div class="mini-msgs">
-                        <div class="mini in">સવાર સવારમાં વરસાદ ચાલુ થઈ ગયો ભાઈ<span class="mt">7:02 am</span></div>
-                        <div class="mini out">અહીં પણ એવું જ છે, ખેતરમાં પાણી ભરાઈ ગયું હશે<span class="mt">7:05 am ✓✓</span></div>
-                        <div class="mini in">બપોરે જઈને જોઈ આવીએ. તું આવે છે?<span class="mt">7:06 am</span></div>
-                        <div class="mini out">આવું છું, 11 વાગે ખેતરે મળીએ<span class="mt">7:09 am ✓✓</span></div>
+                        <div class="mini in">सुबह-सुबह बारिश शुरू हो गई यार<span class="mt">7:02 am</span></div>
+                        <div class="mini out">यहाँ भी वही हाल है, सड़क पर पानी भर गया होगा<span class="mt">7:05 am ✓✓</span></div>
+                        <div class="mini in">दोपहर को जाकर देख आऊँगा। तुम आ रहे हो?<span class="mt">7:06 am</span></div>
+                        <div class="mini out">आता हूँ, 11 बजे चाय की दुकान पर मिलते हैं<span class="mt">7:09 am ✓✓</span></div>
                         <div class="mini in">👍<span class="mt">7:10 am</span></div>
                       </div>
                     </div>
@@ -804,64 +808,362 @@
     var TICKS = '<svg viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 13 4 4L14 9"/><path d="m11 17 1.5 1.5L21 10"/></svg>';
 
     /* ================= demo data ================= */
-    function M(d, t, from, text, type){ return { d:d, t:t, from:from, text:text, type:type || "text" }; }
+function M(d, t, from, text, type){ return { d:d, t:t, from:from, text:text, type:type || "text" }; }
+function MD(d, t, from, text, kind){ return { d:d, t:t, from:from, text:text, type:"media", kind:kind }; }
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+var DEMO_ME = "Rahul Sharma";
+var DEMO_FRIEND = "Amit Verma";
+
+/* Conversation threads. "A" = Amit (friend), "R" = Rahul (me).
+   A line may instead be ["A"|"R", "kind", "caption"] for a media message. */
+var THREADS = [
+  [ ["A","यार आज ऑफिस में बहुत काम था, सिर दर्द हो गया"],
+    ["R","चाय पी ले, और थोड़ा आराम कर"],
+    ["A","घर आकर सो ही गया था दो घंटे"],
+    ["R","अच्छा किया। कल संडे है, आराम करना"],
+    ["A","हाँ, कल कोई प्लान नहीं। बस सोना है 😴"] ],
+  [ ["R","आज मैच देखा? आखिरी ओवर में तो धड़कन बढ़ गई थी"],
+    ["A","देखा! India जीत गई, मज़ा आ गया 🏏"],
+    ["A","वो कैच देखा था? कमाल था"],
+    ["R","हाँ! मैंने तो चिल्ला दिया था, मम्मी डर गईं 😂"],
+    ["A","😂😂 अगला मैच शुक्रवार को है, साथ देखेंगे"],
+    ["R","पक्का। पॉपकॉर्न मैं लाऊँगा"] ],
+  [ ["A","सुन, मुझे थोड़े पैसे चाहिए थे। 3000 रुपये, अगले हफ्ते लौटा दूँगा"],
+    ["R","कोई बात नहीं, शाम को घर आ जा, दे दूँगा"],
+    ["A","सच में thank you यार, तुम हमेशा खड़े रहते हो 🙏"],
+    ["R","दोस्त किस लिए होते हैं 😄"],
+    ["A","वादा है, सोमवार तक लौटा दूँगा"] ],
+  [ ["R","पैसे मिल गए? मैंने भेज दिए थे"],
+    ["A","मिल गए। और सुनो, तुम्हारे पैसे भी लौटा दिए हैं, check कर लो"],
+    ["R","मिल गए। इतनी जल्दी क्या थी?"],
+    ["A","उधार रखना मुझे अच्छा नहीं लगता"],
+    ["R","अच्छी आदत है तुम्हारी 👍"] ],
+  [ ["A","Sorry यार, कल तुम्हारी कॉल नहीं उठा पाया। मीटिंग में था"],
+    ["R","कोई बात नहीं, काम ज़रूरी था क्या?"],
+    ["A","हाँ, अचानक client आ गया था। Sorry फिर से"],
+    ["R","अरे sorry छोड़ो, हो जाता है। आज शाम बात करते हैं"],
+    ["A","पक्का, आज मैं ही कॉल करूँगा ☎️"] ],
+  [ ["R","माफ़ करना यार, कल तुम्हारे घर आना था और मैं भूल ही गया 😔"],
+    ["A","कोई बात नहीं, मम्मी पूछ रही थीं बस"],
+    ["R","सच में sorry। इस संडे पक्का आऊँगा, मिठाई लेकर"],
+    ["A","ठीक है, संडे का इंतज़ार रहेगा। sorry की ज़रूरत नहीं, दोस्त हो"],
+    ["R","धन्यवाद समझने के लिए 🙏"] ],
+  [ ["A","बाइक पंचर हो गई रास्ते में 😤"],
+    ["R","कहाँ हो तुम? मैं आता हूँ"],
+    ["A","मुख्य सड़क पर, पेट्रोल पंप के पास"],
+    ["R","photo","बाइक की फोटो"],
+    ["R","हो गया, अब चलेगी। गैराज वाले ने 200 रुपये लिए"],
+    ["A","पैसे मैं दूँगा, तुमने मदद की वही बड़ी बात है"],
+    ["R","अरे रहने दो यार, इसमें क्या"] ],
+  [ ["R","तुम्हारी interview कैसी रही?"],
+    ["A","बहुत अच्छी! लगता है हो जाएगा"],
+    ["R","वाह! पहले से कह रहा था मैं। पार्टी कब दे रहे हो? 🎉"],
+    ["A","पहले offer letter आ जाने दो 😄"],
+    ["A","जैसे ही आएगा, सबसे पहले तुम्हें बताऊँगा"],
+    ["R","इंतज़ार रहेगा। भगवान करे हो जाए 🙏"] ],
+  [ ["A","इस बार छुट्टियों में कहीं घूमने चलें?"],
+    ["R","कहाँ का प्लान है?"],
+    ["A","उदयपुर चलते हैं, 3 दिन। झीलें बहुत सुंदर हैं"],
+    ["R","मज़ा आएगा! ट्रेन की टिकट देखता हूँ मैं"],
+    ["A","मैं होटल देखता हूँ। बजट में रखेंगे"],
+    ["R","Done 👍 तारीख पक्की करो बस"] ],
+  [ ["R","आज मम्मी ने दाल बाटी बनाई है, खाने आ जाओ"],
+    ["A","सच? आंटी के हाथ की दाल बाटी! आ रहा हूँ 😋"],
+    ["A","photo","खाने की फोटो"],
+    ["R","जल्दी आओ, गरम है अभी"],
+    ["A","बस 10 मिनट में पहुँचा"] ],
+  [ ["A","कल वो फिल्म देखी तुमने जो मैंने बताई थी?"],
+    ["R","देखी! कहानी बहुत अच्छी थी"],
+    ["A","अंत तो कमाल था, सोचा नहीं था ऐसा होगा"],
+    ["R","हाँ। अगली फिल्म सिनेमा में साथ देखेंगे"],
+    ["A","ठीक है, शुक्रवार की टिकट बुक करता हूँ"] ],
+  [ ["R","परीक्षा की तैयारी कैसी चल रही है?"],
+    ["A","चल रही है, गणित थोड़ा कठिन लग रहा है"],
+    ["R","मेरे पुराने नोट्स हैं, फोटो भेजता हूँ"],
+    ["A","doc","गणित के नोट्स"],
+    ["A","Thank you यार, बहुत काम आएगा 🙏"],
+    ["R","कुछ समझ न आए तो पूछ लेना"] ],
+  [ ["A","नया फोन लेने की सोच रहा हूँ, कौन सा लूँ?"],
+    ["R","बजट कितना है?"],
+    ["A","20 हज़ार के आसपास"],
+    ["R","फिर तो दो-तीन अच्छे option हैं। दुकान साथ चलेंगे संडे को"],
+    ["A","ठीक है। तुम हो तो गलत नहीं लूँगा 😄"] ],
+  [ ["R","आज से सुबह जल्दी उठकर सैर शुरू की है"],
+    ["A","वाह, बहुत बढ़िया। मैं भी सोच रहा था"],
+    ["R","कल से साथ चलो, 6 बजे पार्क में"],
+    ["A","कोशिश करूँगा... अलार्म लगा लूँगा ⏰"],
+    ["R","देखते हैं कितने दिन चलता है तुम्हारा अलार्म 😂"] ],
+  [ ["A","कल चचेरे भाई की शादी है, तुम आ रहे हो ना?"],
+    ["R","हाँ, शाम को पहुँचूँगा। कुर्ता कौन सा पहनूँ?"],
+    ["A","नीला वाला, वो तुम पर अच्छा लगता है"],
+    ["R","ठीक है। खाना वहाँ का मशहूर है सुना है 😋"],
+    ["A","हाँ! जल्दी आना, साथ खाएँगे"] ],
+  [ ["R","आज बहुत ठंड है, स्वेटर निकाल लिया"],
+    ["A","यहाँ भी। सुबह कोहरा था पूरा"],
+    ["R","चाय बना कर पी, तब जाकर राहत मिली ☕"],
+    ["A","सर्दी में चाय का मज़ा ही अलग है"] ],
+  [ ["A","गर्मी बहुत बढ़ गई है यार, 44 डिग्री हो गया"],
+    ["R","हाँ, दोपहर में बाहर निकलना मुश्किल है"],
+    ["A","नींबू पानी पीते रहना, ध्यान रखना"],
+    ["R","तुम भी। शाम को ही निकलना बाहर"] ],
+  [ ["R","आज फिर बिजली चली गई दो घंटे के लिए 😤"],
+    ["A","यहाँ भी गई थी। गर्मी में तो हालत खराब"],
+    ["R","अब आई है, पंखा चला तो जान में जान आई"],
+    ["A","हमारे मोहल्ले में तो रोज़ का यही है"] ],
+  [ ["A","आज ट्रैफिक में फँस गया था, एक घंटा लग गया"],
+    ["R","शहर का ट्रैफिक दिन-ब-दिन बिगड़ रहा है"],
+    ["A","कल से मेट्रो लूँगा, समय बचेगा"],
+    ["R","सही फैसला। मैं भी वही करता हूँ आजकल"] ],
+  [ ["R","आज घर की सफाई में पूरा दिन निकल गया"],
+    ["A","दिवाली की तैयारी शुरू हो गई क्या? 😄"],
+    ["R","हाँ, मम्मी ने काम पर लगा दिया था"],
+    ["A","मेरे घर भी यही हाल है"] ],
+  [ ["A","रात को नींद नहीं आ रही यार"],
+    ["R","फोन रख दो, किताब पढ़ो, आ जाएगी"],
+    ["A","कल जल्दी उठना भी है। तुम इतनी रात को क्यों जागे हो?"],
+    ["R","बस तुम्हारी तरह नींद गायब है 😂"],
+    ["A","चलो, कल बात करते हैं। गुड नाइट 🌙"] ],
+  [ ["R","शुभ प्रभात भाई ☀️ आज का दिन अच्छा जाए"],
+    ["A","शुभ प्रभात! तुम्हारा भी दिन शुभ हो"],
+    ["R","आज शाम पार्क में मिलते हैं?"],
+    ["A","मिलते हैं, 6 बजे"] ],
+  [ ["A","शाम की चाय का मन हो रहा है, आ जाओ टपरी पर"],
+    ["R","आ रहा हूँ, मेरे लिए भी कहना ☕"],
+    ["A","और वो समोसे वाला भी है आज"],
+    ["R","तो तो मज़ा ही आ गया 😋"] ],
+  [ ["R","आज बॉस ने बहुत डाँटा यार, मूड खराब है"],
+    ["A","क्या हुआ?"],
+    ["R","रिपोर्ट में छोटी सी गलती थी, उसी पर"],
+    ["A","हो जाता है, दिल पर मत लो। कल सब ठीक होगा"],
+    ["R","तुमसे बात करके हल्का लग रहा है, thank you"],
+    ["A","कभी भी, भाई किस लिए होते हैं"] ],
+  [ ["A","तनख्वाह आ गई! आज मेरी तरफ से खाना 🎉"],
+    ["R","वाह! कहाँ चलें?"],
+    ["A","वही पुरानी जगह, बिरयानी खाते हैं"],
+    ["R","चलो, 8 बजे मिलते हैं"] ],
+  [ ["R","पड़ोस वाले अंकल को खून की ज़रूरत थी, आज दान करके आया"],
+    ["A","बहुत नेक काम किया तुमने 🙏"],
+    ["R","मन को बहुत सुकून मिला"],
+    ["A","भगवान तुम्हें इसका फल दे"] ],
+  [ ["A","मेरा बटुआ कहीं गिर गया था, मिल गया आखिर"],
+    ["R","कहाँ मिला? पैसे ठीक हैं?"],
+    ["A","ऑटो वाले भैया ने लौटा दिया, सब कुछ वैसा ही था"],
+    ["R","अच्छे लोग आज भी हैं इस दुनिया में 😊"] ],
+  [ ["R","थोड़ा बुखार है आज, आराम कर रहा हूँ"],
+    ["A","दवा ली? डॉक्टर को दिखाया?"],
+    ["R","दवा ले ली है, कल तक ठीक हो जाऊँगा"],
+    ["A","ध्यान रखो। कुछ चाहिए तो बताना, मैं आ जाऊँगा"],
+    ["R","Thank you यार 🙏"] ],
+  [ ["A","आज मैंने पहली बार खुद खाना बनाया!"],
+    ["R","photo","खाने की फोटो"],
+    ["R","देखने में तो अच्छा लग रहा है! स्वाद कैसा था?"],
+    ["A","खाने लायक था 😂 अगली बार तुम्हें खिलाऊँगा"],
+    ["R","सोच कर आऊँगा फिर तो 😄"] ],
+  [ ["R","स्कूल के दिन याद आते हैं कभी-कभी"],
+    ["A","हाँ यार, वो दिन ही अलग थे। कोई चिंता नहीं थी"],
+    ["R","वो कैंटीन की चाय और आखिरी बेंच 😄"],
+    ["A","काश एक दिन के लिए वापस जा पाते"],
+    ["R","सच कहा। चलो, कभी स्कूल घूम आते हैं साथ"] ],
+  [ ["A","ये किताब पढ़ो, बहुत अच्छी है। जीवन बदल देगी"],
+    ["R","कौन सी? नाम भेजो"],
+    ["A","doc","किताब की PDF"],
+    ["A","मैंने दो बार पढ़ी है"],
+    ["R","भेज दी? मिल गई। इस हफ्ते शुरू करता हूँ 📚"] ],
+  [ ["R","आज दादी की तबीयत ठीक नहीं थी, अस्पताल ले गए थे"],
+    ["A","अब कैसी हैं? चिंता मत करो, सब ठीक होगा"],
+    ["R","अब ठीक हैं, घर ले आए। डॉक्टर ने आराम कहा है"],
+    ["A","कुछ ज़रूरत हो तो आधी रात को भी कॉल करना"],
+    ["R","तुम्हारा यही साथ हिम्मत देता है 🙏"] ],
+  [ ["A","नया साल आने वाला है, कुछ संकल्प लिया?"],
+    ["R","रोज़ व्यायाम और कम फोन — देखते हैं कितना चलता है 😂"],
+    ["A","मेरा संकल्प — पैसे बचाना और एक नई चीज़ सीखना"],
+    ["R","दोनों मिलकर एक-दूसरे को याद दिलाते रहेंगे"] ],
+  [ ["R","आज बारिश में भीग गया पूरा 🌧️"],
+    ["A","छाता नहीं लिया था क्या?"],
+    ["R","लिया था, हवा में उड़ गया 😂"],
+    ["A","😂😂 घर जाकर गरम चाय पीना, सर्दी न हो जाए"] ],
+  [ ["A","माँ के हाथ के खाने की खुशबू आ रही है पड़ोस से"],
+    ["R","घर का खाना ही सबसे अच्छा होता है"],
+    ["A","सच। बाहर का खाना इसके आगे कुछ नहीं"],
+    ["R","इस संडे तुम्हारे घर आऊँ मैं खाने? 😋"],
+    ["A","पूछना क्या है, आ जाओ"] ],
+  [ ["R","आज एक पुराना गाना सुना, बचपन याद आ गया"],
+    ["A","audio","पुराना गाना"],
+    ["A","कौन सा वाला? भेजो मुझे भी"],
+    ["R","भेज दिया। सुनकर बताना"],
+    ["A","सुन लिया... आँखें भर आईं यार 🥹"] ],
+  [ ["A","वीडियो देखो ये वाला, हँस-हँस कर पेट दुख गया 😂"],
+    ["A","video","मज़ेदार वीडियो"],
+    ["R","देखा! आखिरी वाला हिस्सा सबसे मज़ेदार था"],
+    ["A","मैं तो तीन बार देख चुका"] ],
+  [ ["R","कल मेरा एक दोस्त शहर आ रहा है, स्टेशन लेने जाना है"],
+    ["A","साथ चलूँ क्या? गाड़ी ले लेंगे"],
+    ["R","चलो, अच्छा रहेगा। सुबह 9 बजे की ट्रेन है"],
+    ["A","ठीक है, 8:30 घर के बाहर मिलता हूँ"] ],
+  [ ["A","आज सुबह पक्षियों की आवाज़ से आँख खुली, बहुत अच्छा लगा"],
+    ["R","प्रकृति के करीब रहने का यही सुख है"],
+    ["A","शहर की भागदौड़ में ये सब भूल जाते हैं हम"],
+    ["R","सच कहा। कभी-कभी रुककर देखना चाहिए"] ],
+  [ ["R","तुम्हारी बहन की परीक्षा का result आया?"],
+    ["A","आया! 92 प्रतिशत आए हैं 🎉"],
+    ["R","वाह, बधाई हो! मिठाई कब खिला रहे हो?"],
+    ["A","इस संडे घर आओ, पार्टी है छोटी सी"],
+    ["R","पक्का आऊँगा। बहन को मेरी बधाई कहना"] ],
+  [ ["A","आज काम पर नया काम सीखा, अच्छा लग रहा है"],
+    ["R","सीखते रहना ही आगे बढ़ने का रास्ता है"],
+    ["A","तुम्हारी यही बातें हौसला देती हैं"],
+    ["R","और तुम्हारी मेहनत रंग लाएगी, देखना"] ],
+  [ ["R","शाम को नदी किनारे घूमने गए थे, सूर्यास्त बहुत सुंदर था"],
+    ["A","photo","सूर्यास्त की फोटो"],
+    ["A","वाह, फोटो तो कमाल की है!"],
+    ["R","कभी साथ चलेंगे, वहाँ की चाय भी अच्छी है"] ]
+];
+
+/* Short everyday exchanges, used between the bigger threads. */
+var MICRO = [
+  [ ["A","गुड मॉर्निंग भाई ☀️"], ["R","गुड मॉर्निंग! उठ गए?"], ["A","हाँ, चाय बन रही है"] ],
+  [ ["R","खाना खाया?"], ["A","हाँ, तुमने?"], ["R","बस अब खाऊँगा"] ],
+  [ ["A","क्या कर रहे हो?"], ["R","कुछ खास नहीं, टीवी देख रहा हूँ"], ["A","मैं भी वही 😄"] ],
+  [ ["R","सो गए क्या 😴"], ["A","नहीं, जाग रहा हूँ। कहो"], ["R","कुछ नहीं, बस ऐसे ही"] ],
+  [ ["A","👍"], ["R","👍"] ],
+  [ ["R","कल बात करते हैं, गुड नाइट 🌙"], ["A","गुड नाइट, मीठे सपने 😴"] ],
+  [ ["A","आज बहुत थकान है"], ["R","जल्दी सो जाओ आज"], ["A","हाँ, वही करूँगा"] ],
+  [ ["R","कल मिलते हैं"], ["A","ठीक है, समय पर आना"], ["R","पक्का 👍"] ],
+  [ ["A","😂😂"], ["R","क्या हुआ, इतनी हँसी?"], ["A","कुछ नहीं, एक पुरानी बात याद आ गई"] ],
+  [ ["R","सब ठीक?"], ["A","सब ठीक, तुम सुनाओ"], ["R","बस, सब बढ़िया"] ],
+  [ ["A","कहाँ हो?"], ["R","घर पर ही हूँ"], ["A","अच्छा, कल मिलते हैं फिर"] ],
+  [ ["R","ध्यान रखना अपना"], ["A","तुम भी ❤️"] ],
+  [ ["A","आज का दिन अच्छा गया"], ["R","सुनकर खुशी हुई 😊"], ["A","कल मिलते हैं"] ],
+  [ ["R","sticker","स्टिकर"], ["A","😂 ये वाला स्टिकर सबसे अच्छा है"] ],
+  [ ["A","ये देखो, काम की जानकारी है https://www.google.com"], ["R","देखता हूँ, thank you"] ],
+  [ ["R","कल सुबह कॉल करना, ज़रूरी बात है"], ["A","ठीक है, याद रखूँगा"] ]
+];
+
+/* Date-locked threads: birthdays and festivals. */
+function bdayThread(meWishes){
+  return meWishes
+    ? [ ["R","जन्मदिन मुबारक हो भाई! 🎂🎉"], ["A","Thank you यार! इतनी रात को याद रखा तुमने 🥹"],
+        ["R","तुम्हारा जन्मदिन कैसे भूल सकता हूँ"], ["A","कल केक काटेंगे, घर आना"],
+        ["R","photo","जन्मदिन केक की फोटो"], ["R","ये रहा तुम्हारा केक, कल असली वाला खाएँगे 😄"],
+        ["A","पक्का आना, इंतज़ार रहेगा"] ]
+    : [ ["A","जन्मदिन मुबारक हो राहुल! 🎂🎉"], ["R","बहुत-बहुत thank you भाई! 🙏"],
+        ["A","भगवान तुम्हें लंबी उम्र और खुशियाँ दे"], ["R","तुम्हारी दुआ ही सबसे बड़ा तोहफा है"],
+        ["A","शाम को मिलते हैं, छोटी सी पार्टी मेरी तरफ से"], ["R","आ रहा हूँ, केक मैं लाऊँगा 🎂"] ];
+}
+var SPECIALS = {
+  "2025-08-14": bdayThread(true),
+  "2026-08-14": bdayThread(true),
+  "2026-02-22": bdayThread(false),
+  "2025-10-20": [ ["A","दीपावली की शुभकामनाएँ भाई! 🪔✨"], ["R","तुम्हें भी दीपावली मुबारक! घर में सबको मेरी शुभकामनाएँ"],
+                  ["A","photo","दीयों की फोटो"], ["R","कितना सुंदर लग रहा है!"],
+                  ["A","शाम को आओ, मिठाई खाकर जाना"], ["R","पक्का आऊँगा 🪔"] ],
+  "2026-11-08": [ ["R","दीपावली मुबारक हो भाई! 🪔"], ["A","तुम्हें भी! इस बार पटाखे कम, मिठाई ज़्यादा 😄"],
+                  ["R","सही कहा। शाम को मिलते हैं"], ["A","इंतज़ार रहेगा ✨"] ],
+  "2026-01-01": [ ["A","नया साल मुबारक हो भाई! 🎉"], ["R","तुम्हें भी नया साल मुबारक! ये साल हम दोनों के लिए अच्छा जाए"],
+                  ["A","पिछला साल बहुत कुछ सिखा गया"], ["R","सच। इस साल और बेहतर करेंगे 💪"] ],
+  "2026-03-03": [ ["R","होली मुबारक! 🎨"], ["A","तुम्हें भी! कल रंग खेलने आ रहे हो ना?"],
+                  ["R","पक्का! पुरानी टी-शर्ट पहनकर आऊँगा 😂"], ["A","गुलाल मैं लाऊँगा, पिचकारी तुम"] ]
+};
+
+/* Scripted opening — the hero phone preview shows these same first lines. */
+var OPENING = [
+  M("2025-06-14","7:01 am","system","Messages and calls are end-to-end encrypted. Only people in this chat can read them.","system"),
+  M("2025-06-14","7:02 am",DEMO_FRIEND,"सुबह-सुबह बारिश शुरू हो गई यार"),
+  M("2025-06-14","7:05 am",DEMO_ME,"यहाँ भी वही हाल है, सड़क पर पानी भर गया होगा"),
+  M("2025-06-14","7:06 am",DEMO_FRIEND,"हाँ, दोपहर को जाकर देख आऊँगा। तुम आ रहे हो?"),
+  M("2025-06-14","7:09 am",DEMO_ME,"आता हूँ, 11 बजे चाय की दुकान पर मिलते हैं"),
+  M("2025-06-14","7:10 am",DEMO_FRIEND,"👍"),
+  M("2025-06-14","6:48 pm",DEMO_ME,"आज मैच देखा? आखिरी ओवर में तो साँस रुक गई थी"),
+  M("2025-06-14","6:52 pm",DEMO_FRIEND,"देखा! India जीत गई, मज़ा आ गया"),
+  M("2025-06-15","9:15 am",DEMO_FRIEND,"बाइक पंचर हो गई रास्ते में 😤"),
+  M("2025-06-15","9:17 am",DEMO_ME,"कहाँ हो तुम? मैं आता हूँ"),
+  M("2025-06-15","9:45 am",DEMO_ME,"IMG-20250615-WA0042.jpg","media"),
+  M("2025-06-15","9:46 am",DEMO_ME,"हो गया, अब चलेगी। गैराज वाले ने 200 रुपये लिए")
+];
+/* Scripted close, on the last day — the last two are from Amit (unread). */
+var CLOSING = [
+  ["R","कल शाम पार्क में मिलते हैं, बहुत दिन हो गए मिले"],
+  ["A","हाँ यार, सच में बहुत दिन हो गए"],
+  ["A","कल पक्का, 6 बजे। भूलना मत इस बार 😄"]
+];
+
+function fmtTime(mins){
+  var h24 = Math.floor(mins / 60) % 24, m = mins % 60;
+  var ap = h24 < 12 ? "am" : "pm";
+  var h = h24 % 12; if(h === 0) h = 12;
+  return h + ":" + (m < 10 ? "0" : "") + m + " " + ap;
+}
+function isoOf(dt){
+  var p = function(n){ return (n < 10 ? "0" : "") + n; };
+  return dt.getFullYear() + "-" + p(dt.getMonth() + 1) + "-" + p(dt.getDate());
+}
+
+function buildHindiSample(){
+  var rnd = mulberry32(20261210);
+  var msgs = OPENING.slice();
+  var bag = [];
+  function nextThread(){
+    if(!bag.length){
+      bag = THREADS.slice();
+      for(var i = bag.length - 1; i > 0; i--){ var j = Math.floor(rnd() * (i + 1)); var t = bag[i]; bag[i] = bag[j]; bag[j] = t; }
+    }
+    return bag.pop();
+  }
+  function runSession(iso, lines, startMin){
+    var mins = startMin;
+    lines.forEach(function(L){
+      var from = L[0] === "A" ? DEMO_FRIEND : DEMO_ME;
+      if(L.length === 3) msgs.push(MD(iso, fmtTime(mins), from, L[2], L[1]));
+      else msgs.push(M(iso, fmtTime(mins), from, L[1]));
+      mins += rnd() < 0.3 ? Math.floor(rnd() * 2) : 1 + Math.floor(rnd() * 6);
+    });
+  }
+  var day = new Date(2025, 5, 16);          /* 16 Jun 2025 */
+  var lastDay = new Date(2026, 11, 8);      /* 8 Dec 2026 */
+  while(day <= lastDay){
+    var iso = isoOf(day);
+    var isLast = iso === "2026-12-08";
+    if(SPECIALS[iso]){
+      runSession(iso, SPECIALS[iso], iso.indexOf("08-14") > -1 || iso === "2026-02-22" ? 5 : 9 * 60 + Math.floor(rnd() * 40));
+      if(rnd() < 0.5) runSession(iso, nextThread(), 17 * 60 + Math.floor(rnd() * 120));
+    } else if(isLast){
+      runSession(iso, CLOSING, 19 * 60 + 12);
+    } else if(rnd() < 0.58){
+      var sessions = 1 + (rnd() < 0.55 ? 1 : 0) + (rnd() < 0.2 ? 1 : 0);
+      var base = 7 * 60 + Math.floor(rnd() * 120);
+      for(var s = 0; s < sessions; s++){
+        var lines = rnd() < 0.2 ? MICRO[Math.floor(rnd() * MICRO.length)] : nextThread();
+        runSession(iso, lines, Math.min(base + s * (240 + Math.floor(rnd() * 120)), 22 * 60 + 30));
+      }
+    }
+    day.setDate(day.getDate() + 1);
+  }
+  return msgs;
+}
+
     var DEMO_CHATS = [
       {
-        id:"demo-kunjan", kind:"demo", name:"Kunjan Thakor", me:"Ajay Parmar", unread:2,
-        participants:["Ajay Parmar","Kunjan Thakor"],
-        messages:[
-          M("2026-11-28","7:01 am","system","Messages and calls are end-to-end encrypted. Only people in this chat can read them.","system"),
-          M("2026-11-28","7:02 am","Kunjan Thakor","સવાર સવારમાં વરસાદ ચાલુ થઈ ગયો ભાઈ"),
-          M("2026-11-28","7:05 am","Ajay Parmar","અહીં પણ એવું જ છે, ખેતરમાં પાણી ભરાઈ ગયું હશે"),
-          M("2026-11-28","7:06 am","Kunjan Thakor","હા, બપોરે જઈને જોઈ આવું. તું આવે છે?"),
-          M("2026-11-28","7:09 am","Ajay Parmar","આવું છું, 11 વાગે મળીએ ખેતરે"),
-          M("2026-11-28","7:10 am","Kunjan Thakor","👍"),
-          M("2026-11-29","6:48 pm","Ajay Parmar","આજે ડેરી પર દૂધનો ભાવ વધ્યો, ખબર છે?"),
-          M("2026-11-29","6:52 pm","Kunjan Thakor","હા સાંભળ્યું, લિટરે 2 રૂપિયા વધ્યા. સારું થયું"),
-          M("2026-11-29","6:55 pm","Ajay Parmar","કાલે સવારે હું ડેરીએ જવાનો છું, તારું દૂધ પણ આપી દઈશ"),
-          M("2026-11-29","6:57 pm","Kunjan Thakor","Thank you bhai 🙏"),
-          M("2026-12-01","9:15 am","Kunjan Thakor","બાઇક પંકચર થઈ ગઈ રસ્તામાં 😤"),
-          M("2026-12-01","9:17 am","Ajay Parmar","ક્યાં છે તું? હું આવું છું"),
-          M("2026-12-01","9:18 am","Kunjan Thakor","આણંદ રોડ પર, પેટ્રોલ પંપ પાસે"),
-          M("2026-12-01","9:45 am","Ajay Parmar","બાઇકનો ફોટો","media"),
-          M("2026-12-01","9:46 am","Ajay Parmar","થઈ ગયું, હવે ચાલશે. ગેરેજવાળાએ 150 લીધા"),
-          M("2026-12-01","9:50 am","Kunjan Thakor","પૈસા હું આપીશ, તે મદદ કરી એ જ મોટી વાત"),
-          M("2026-12-01","9:52 am","Ajay Parmar","અરે રહેવા દે ભાઈ, એમાં શું"),
-          M("2026-12-03","7:30 pm","Ajay Parmar","આજે મેચ જોઈ? India જીતી ગયું!"),
-          M("2026-12-03","7:33 pm","Kunjan Thakor","જોઈ! છેલ્લી ઓવરમાં તો હાર્ટબીટ વધી ગઈ હતી"),
-          M("2026-12-03","7:34 pm","Kunjan Thakor","Virat ni innings jordar hati"),
-          M("2026-12-03","7:36 pm","Ajay Parmar","હા, રવિવારે ગામમાં પણ મેચ રમીએ? બધા છોકરાઓને બોલાવ"),
-          M("2026-12-03","7:40 pm","Kunjan Thakor","Done. હું ગ્રુપમાં મેસેજ કરી દઉં છું"),
-          M("2026-12-05","10:02 am","Kunjan Thakor","Ajay, મારે 2000 રૂપિયા જોઈએ છે, બિયારણ લેવાનું છે. આવતા અઠવાડિયે પાછા આપીશ"),
-          M("2026-12-05","10:05 am","Ajay Parmar","કંઈ વાંધો નહીં, સાંજે ઘરે આવી જા, આપી દઈશ"),
-          M("2026-12-05","10:06 am","Kunjan Thakor","ખરેખર thank you bhai, તું હંમેશા ઊભો રહે છે"),
-          M("2026-12-05","10:08 am","Ajay Parmar","ભાઈબંધ શેના માટે હોય 😄"),
-          M("2026-12-07","8:20 pm","Kunjan Thakor","પૈસા પાછા આપી દીધા છે, check કરી લે"),
-          M("2026-12-07","8:24 pm","Ajay Parmar","મળી ગયા. આટલી જલ્દી શું હતી?"),
-          M("2026-12-07","8:25 pm","Kunjan Thakor","ઉધાર રાખવું મને નથી ગમતું"),
-          M("2026-12-09","9:02 am","Ajay Parmar","ઉત્તરાયણની તૈયારી શરૂ કરી? પતંગ લેવા જવું છે"),
-          M("2026-12-09","9:05 am","Kunjan Thakor","હા! શનિવારે આણંદ જઈએ, દોરી પણ લેવાની છે"),
-          M("2026-12-09","9:06 am","Kunjan Thakor","પતંગનો ફોટો","media"),
-          M("2026-12-09","9:08 am","Ajay Parmar","આ વખતે છત પર બધા ભેગા થઈએ, જમવાનું પણ ત્યાં જ"),
-          M("2026-12-09","9:10 am","Kunjan Thakor","Perfect plan. હું બધાને કહી દઈશ")
-        ]
+        id:"demo-amit", kind:"demo", name:"Amit Verma", me:"Rahul Sharma", unread:2,
+        participants:["Rahul Sharma","Amit Verma"],
+        messages: buildHindiSample()
       },
       {
-        id:"demo-group", kind:"demo", name:"ચાર ભાઈબંધ", me:"Ajay Parmar", unread:0,
-        participants:["Ajay Parmar","Kunjan Thakor","Mehul Patel","Ravi Shah"],
+        id:"demo-group", kind:"demo", name:"College Friends", me:"Rahul Sharma", unread:0,
+        participants:["Rahul Sharma","Amit Verma","Vikash Yadav","Rohit Singh"],
         messages:[
-          M("2026-12-06","5:12 pm","Mehul Patel","રવિવારે મેચ ફાઇનલ? બધા confirm કરો"),
-          M("2026-12-06","5:15 pm","Kunjan Thakor","હું આવું છું, બેટ મારી પાસે છે"),
-          M("2026-12-06","5:20 pm","Ravi Shah","Ball હું લાવીશ, નવો લીધો છે"),
-          M("2026-12-06","5:22 pm","Ajay Parmar","હું સ્ટમ્પ લાવીશ. સવારે 8 વાગે ગ્રાઉન્ડ પર"),
-          M("2026-12-06","5:25 pm","Mehul Patel","જીતનારી ટીમને ચા-નાસ્તો હારનારી ટીમ તરફથી 😄"),
-          M("2026-12-06","5:26 pm","Ravi Shah","તો તૈયાર રહેજે પૈસા કાઢવા"),
-          M("2026-12-06","5:30 pm","Kunjan Thakor","ગ્રાઉન્ડનો ફોટો","media"),
-          M("2026-12-06","5:33 pm","Ajay Parmar","ગ્રાઉન્ડ સૂકાઈ ગયું છે, રમવા મજા આવશે"),
-          M("2026-12-08","7:40 pm","Ravi Shah","કાલે પ્રેક્ટિસ કરીએ? 5 વાગે"),
-          M("2026-12-08","7:44 pm","Mehul Patel","હું આવીશ"),
-          M("2026-12-08","7:45 pm","Kunjan Thakor","+1"),
-          M("2026-12-08","7:47 pm","Ajay Parmar","હું પણ, મળીએ ત્યારે")
+          M("2026-12-06","5:12 pm","Vikash Yadav","संडे को मैच पक्का? सब confirm करो"),
+          M("2026-12-06","5:15 pm","Amit Verma","मैं आ रहा हूँ, बैट मेरे पास है"),
+          M("2026-12-06","5:20 pm","Rohit Singh","गेंद मैं लाऊँगा, नई ली है"),
+          M("2026-12-06","5:22 pm","Rahul Sharma","मैं स्टंप लाऊँगा। सुबह 8 बजे मैदान पर"),
+          M("2026-12-06","5:25 pm","Vikash Yadav","जीतने वाली टीम को चाय-नाश्ता हारने वाली टीम की तरफ से 😄"),
+          M("2026-12-06","5:26 pm","Rohit Singh","तो पैसे निकालने के लिए तैयार रहना"),
+          MD("2026-12-06","5:30 pm","Amit Verma","मैदान की फोटो","photo"),
+          M("2026-12-06","5:33 pm","Rahul Sharma","मैदान सूख गया है, खेलने में मज़ा आएगा"),
+          M("2026-12-08","7:40 pm","Rohit Singh","कल अभ्यास करें? 5 बजे"),
+          M("2026-12-08","7:44 pm","Vikash Yadav","मैं आऊँगा"),
+          M("2026-12-08","7:45 pm","Amit Verma","+1"),
+          M("2026-12-08","7:47 pm","Rahul Sharma","मैं भी, मिलते हैं तब")
         ]
       }
     ];
@@ -1013,6 +1315,7 @@
       $("ch-sub").textContent = isGroup(chat)
         ? chat.participants.join(", ")
         : realCount.toLocaleString("en-IN") + " messages";
+      mePickerOpenFor = null;
       renderMePicker(chat);
       renderMessages(chat, "");
       renderChatList($("chat-search").value);
@@ -1030,7 +1333,10 @@
         return;
       }
       bar.classList.remove("hidden");
-      var expanded = !chat.meChosen || mePickerOpenFor === chat.id;
+      /* The side is already set when the chat is imported (auto-detected) or
+         when the user picks a name — so the bar always starts as the slim
+         collapsed tab and only opens when the user taps Change. */
+      var expanded = mePickerOpenFor === chat.id;
       if(!expanded){
         /* chosen — fold away into a slim tab at the top of the chat */
         bar.classList.add("collapsed");
@@ -1039,7 +1345,13 @@
         bar.setAttribute("aria-label", "You are " + chat.me + ". Tap to change which side is you.");
         bar.innerHTML = '<span>You are</span><span class="me-tab-name">' + esc(chat.me) + '</span>' +
           '<span class="me-tab-hint">Change<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>';
-        bar.onclick = function(){ mePickerOpenFor = chat.id; renderMePicker(chat); };
+        bar.onclick = function(e){
+          /* Clicks that started on a button inside the bar (a name, Hide)
+             must never expand it — their own handlers stop propagation too;
+             this is the second line of defence. */
+          if(e && e.target && e.target.closest && e.target.closest("button")) return;
+          mePickerOpenFor = chat.id; renderMePicker(chat);
+        };
         bar.onkeydown = function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); mePickerOpenFor = chat.id; renderMePicker(chat); } };
         return;
       }
@@ -1050,15 +1362,30 @@
       chat.participants.slice(0, 8).forEach(function(p){
         html += '<button type="button" class="who' + (chat.me === p ? " on" : "") + '" data-who="' + esc(p) + '">' + esc(p) + '</button>';
       });
+      html += '<button type="button" class="me-hide-btn" aria-label="Hide this bar">Hide<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>';
       bar.innerHTML = html;
       Array.prototype.forEach.call(bar.querySelectorAll(".who"), function(b){
-        b.addEventListener("click", function(){
+        b.addEventListener("click", function(e){
+          /* Keep this click off the bar itself: picking a name re-renders the
+             bar collapsed, which re-arms the bar's expand-on-click handler —
+             if the same click then bubbled up to the bar, the picker would
+             instantly re-open and the pick would look broken. */
+          if(e) e.stopPropagation();
           chat.me = b.getAttribute("data-who");
           chat.meChosen = true;
           mePickerOpenFor = null;
           if(chat.participants.length === 2) chat.name = chat.participants.filter(function(p){ return p !== chat.me; })[0] || chat.name;
           openChat(chat.id);
         });
+      });
+      var hideBtn = bar.querySelector(".me-hide-btn");
+      if(hideBtn) hideBtn.addEventListener("click", function(e){
+        /* Same bubbling trap as the name buttons: collapsing re-arms the
+           bar's expand-on-click handler mid-click, so without this the bar
+           re-opens itself and Hide looks dead. */
+        if(e) e.stopPropagation();
+        mePickerOpenFor = null;
+        renderMePicker(chat);
       });
     }
 
@@ -1634,6 +1961,14 @@
 
     /* ================= wiring ================= */
     $("btn-demo").addEventListener("click", loadDemo);
+    /* Keep the phone preview's "… N more lines …" honest: it counts the
+       built-in sample chat's real lines beyond the ones on screen. */
+    (function(){
+      var rm = $("raw-more");
+      if(rm && DEMO_CHATS.length){
+        rm.textContent = "… " + (DEMO_CHATS[0].messages.length - 12).toLocaleString("en-IN") + " more lines in this file …";
+      }
+    })();
     $("btn-before").addEventListener("click", function(){ setPhoneState("before"); });
     $("btn-after").addEventListener("click", function(){ setPhoneState("after"); });
     $("btn-pick").addEventListener("click", function(){ $("file-input").click(); });
