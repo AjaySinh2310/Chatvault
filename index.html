@@ -385,6 +385,8 @@
       .info-item .mt-ic svg{ width:18px; height:18px; }
       .info-item b{ font-size:.88rem; display:block; }
       .info-item span{ font-size:.76rem; color:var(--dim); font-weight:600; overflow-wrap:anywhere; }
+      .gal-tabs{ display:flex; gap:.45rem; flex-wrap:wrap; margin:.1rem 0 .85rem; }
+      .gal-tab .cnt{ opacity:.72; font-weight:700; font-size:.8em; margin-left:.15rem; }
       .sheet h3{ font-family:ui-rounded,"Avenir Next","Trebuchet MS",system-ui,sans-serif; font-size:1rem; margin:1.1rem 0 .6rem; }
       .sheet h3:first-of-type{ margin-top:.2rem; }
       .opt-row{ display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:.4rem; }
@@ -1013,6 +1015,18 @@
 
     /* ================= messages ================= */
     var MEDIA_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>';
+    var VIDEO_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>';
+    var AUDIO_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+    var DOC_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>';
+    var STICKER_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/></svg>';
+    var LINK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+    function iconForKind(k){
+      if(k === "video") return VIDEO_ICON;
+      if(k === "audio") return AUDIO_ICON;
+      if(k === "doc") return DOC_ICON;
+      if(k === "sticker") return STICKER_ICON;
+      return MEDIA_ICON;
+    }
     function bubbleHTML(chat, m, query, idx){
       var out = m.from === chat.me;
       var cls = m.type === "system" ? "sys-chip" : ("msg " + (out ? "out" : "in"));
@@ -1300,9 +1314,14 @@
     /* ================= chat info & media gallery ================= */
     function openInfo(){
       var chat = getChat(activeId); if(!chat) return;
-      var mediaItems = [], linkItems = [], kindCounts = {};
+      var mediaItems = [], linkItems = [], kindCounts = {}, byKind = {};
       chat.messages.forEach(function(m, i){
-        if(m.type === "media"){ mediaItems.push(i); var k = m.kind || "photo"; kindCounts[k] = (kindCounts[k] || 0) + 1; }
+        if(m.type === "media"){
+          mediaItems.push(i);
+          var k = m.kind || "photo";
+          kindCounts[k] = (kindCounts[k] || 0) + 1;
+          (byKind[k] = byKind[k] || []).push(i);
+        }
         if(m.type === "text" && /(https?:\/\/|www\.)/i.test(m.text)) linkItems.push(i);
       });
       var real = chat.messages.filter(function(m){ return m.type !== "system"; }).length;
@@ -1313,34 +1332,69 @@
         '<div class="stat-cell"><b>' + linkItems.length.toLocaleString("en-IN") + '</b><span>links</span></div></div>';
       html += '<h3>People</h3><p style="margin:0 0 .4rem; color:var(--dim); font-weight:600; line-height:1.7;">' +
         chat.participants.map(function(p){ return esc(p) + (p === chat.me ? " (you)" : ""); }).join(" · ") + '</p>';
-      var kinds = Object.keys(kindCounts);
-      if(kinds.length){
-        html += '<h3>Media gallery</h3><p style="margin:0 0 .6rem; color:var(--dim); font-weight:600;">' +
-          kinds.map(function(k){ return kindCounts[k] + " " + (KIND_LABELS[k] || k).toLowerCase() + (kindCounts[k] === 1 ? "" : "s"); }).join(" · ") + '</p><div class="info-list">';
-        mediaItems.slice(0, 60).forEach(function(i){
-          var m = chat.messages[i];
-          html += '<button type="button" class="info-item" data-jump="' + i + '"><span class="mt-ic">' + MEDIA_ICON + '</span><span><b>' + kindLabel(m) + (m.text && m.text !== kindLabel(m) ? " — " + esc(m.text) : "") + '</b><span>' + esc(m.from) + ' · ' + esc(fmtDay(m.d)) + ', ' + esc(m.t) + '</span></span></button>';
-        });
-        html += '</div>';
-        if(mediaItems.length > 60) html += '<p style="color:var(--dim2); font-weight:600; font-size:.85rem;">Showing the first 60 — use the Photos filter in the chat to browse the rest.</p>';
+      var GAL_TABS = [
+        { key:"all", label:"All" },
+        { key:"photo", label:"Photos" },
+        { key:"video", label:"Videos" },
+        { key:"audio", label:"Audio" },
+        { key:"doc", label:"Docs" },
+        { key:"sticker", label:"Stickers" },
+        { key:"media", label:"Media" },
+        { key:"links", label:"Links" }
+      ];
+      function tabCount(key){
+        if(key === "all") return mediaItems.length;
+        if(key === "links") return linkItems.length;
+        return kindCounts[key] || 0;
       }
-      if(linkItems.length){
-        html += '<h3>Links</h3><div class="info-list">';
-        linkItems.slice(0, 30).forEach(function(i){
-          var m = chat.messages[i];
-          var url = (m.text.match(/(https?:\/\/[^\s]+|www\.[^\s]+)/) || [""])[0];
-          html += '<button type="button" class="info-item" data-jump="' + i + '"><span class="mt-ic">' + MEDIA_ICON + '</span><span><b>' + esc(url) + '</b><span>' + esc(m.from) + ' · ' + esc(fmtDay(m.d)) + ', ' + esc(m.t) + '</span></span></button>';
-        });
-        html += '</div>';
+      var tabs = GAL_TABS.filter(function(t){ return tabCount(t.key) > 0; });
+      if(tabs.length){
+        html += '<h3>Media gallery</h3><div class="gal-tabs" role="tablist" aria-label="Media gallery categories">' +
+          tabs.map(function(t, n){
+            return '<button type="button" class="opt gal-tab' + (n === 0 ? " on" : "") + '" data-tab="' + t.key + '" role="tab" aria-selected="' + (n === 0 ? "true" : "false") + '">' + t.label + '<span class="cnt">' + tabCount(t.key).toLocaleString("en-IN") + '</span></button>';
+          }).join("") + '</div><div id="gal-list"></div>';
+      } else {
+        html += '<p style="color:var(--dim); font-weight:600;">No media or links in this chat.</p>';
       }
-      if(!kinds.length && !linkItems.length) html += '<p style="color:var(--dim); font-weight:600;">No media or links in this chat.</p>';
       $("info-body").innerHTML = html;
-      Array.prototype.forEach.call($("info-body").querySelectorAll("[data-jump]"), function(b){
-        b.addEventListener("click", function(){
-          $("info-overlay").classList.add("hidden");
-          jumpToMessage(+b.getAttribute("data-jump"));
+
+      function galListHTML(key){
+        var idxs = key === "all" ? mediaItems : key === "links" ? linkItems : (byKind[key] || []);
+        var h = '<div class="info-list">';
+        idxs.slice(0, 60).forEach(function(i){
+          var m = chat.messages[i];
+          if(key === "links"){
+            var url = (m.text.match(/(https?:\/\/[^\s]+|www\.[^\s]+)/) || [""])[0];
+            h += '<button type="button" class="info-item" data-jump="' + i + '"><span class="mt-ic">' + LINK_ICON + '</span><span><b>' + esc(url) + '</b><span>' + esc(m.from) + ' · ' + esc(fmtDay(m.d)) + ', ' + esc(m.t) + '</span></span></button>';
+          } else {
+            h += '<button type="button" class="info-item" data-jump="' + i + '"><span class="mt-ic">' + iconForKind(m.kind || "photo") + '</span><span><b>' + kindLabel(m) + (m.text && m.text !== kindLabel(m) ? " — " + esc(m.text) : "") + '</b><span>' + esc(m.from) + ' · ' + esc(fmtDay(m.d)) + ', ' + esc(m.t) + '</span></span></button>';
+          }
         });
-      });
+        h += '</div>';
+        if(idxs.length > 60) h += '<p style="color:var(--dim2); font-weight:600; font-size:.85rem;">Showing the first 60 of ' + idxs.length.toLocaleString("en-IN") + ' — use the filters in the chat to browse the rest.</p>';
+        return h;
+      }
+      function wireJumps(scope){
+        Array.prototype.forEach.call(scope.querySelectorAll("[data-jump]"), function(b){
+          b.addEventListener("click", function(){
+            $("info-overlay").classList.add("hidden");
+            jumpToMessage(+b.getAttribute("data-jump"));
+          });
+        });
+      }
+      var galList = $("gal-list");
+      if(galList && tabs.length){
+        galList.innerHTML = galListHTML(tabs[0].key);
+        wireJumps(galList);
+        Array.prototype.forEach.call($("info-body").querySelectorAll(".gal-tab"), function(b){
+          b.addEventListener("click", function(){
+            Array.prototype.forEach.call($("info-body").querySelectorAll(".gal-tab"), function(x){ x.classList.remove("on"); x.setAttribute("aria-selected", "false"); });
+            b.classList.add("on"); b.setAttribute("aria-selected", "true");
+            galList.innerHTML = galListHTML(b.getAttribute("data-tab"));
+            wireJumps(galList);
+          });
+        });
+      }
       $("info-overlay").classList.remove("hidden");
     }
 
