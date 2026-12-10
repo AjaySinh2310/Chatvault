@@ -183,6 +183,14 @@
       .phone-statusbar .sb-icons{ flex:1; display:flex; align-items:center; justify-content:flex-end; gap:.36rem; }
       .phone-statusbar .sb-net{ font-size:.6rem; font-weight:800; letter-spacing:.04em; line-height:1; }
       .phone-statusbar svg{ display:block; flex:none; }
+      /* Android 3-button navigation inside the screen: its own reserved
+         strip at the bottom of the screen (in-flow flex child with the
+         screen's background), so chat/raw content always ends above it
+         and no bubble or text can ever sit underneath the icons. */
+      .phone-navbar{ flex:none; position:relative; z-index:2; background:#04050d;
+        display:flex; align-items:center; justify-content:space-between;
+        padding:.62rem 3.1rem .78rem; color:rgba(226,234,250,.52); }
+      .phone-navbar svg{ width:16px; height:16px; display:block; flex:none; }
       /* chat header as a real in-screen header bar */
       /* No band of its own: the header sits on the phone screen's one
          continuous surface — only a hairline separates it from the chat. */
@@ -193,7 +201,10 @@
       .mini-head .avatar{ width:36px;height:36px; font-size:.8rem; color:#fff; }
       .mini-head b{ font-size:.88rem; display:block; color:var(--txt); }
       .mini-head span{ font-size:.7rem; color:var(--teal); font-weight:700; }
-      .mini-msgs{ padding:.4rem .8rem; display:flex; flex-direction:column; gap:.5rem; flex:1; }
+      /* min-height:0 + overflow hidden: without them this flex child refuses
+         to shrink below its content height and the last bubbles paint over
+         the nav strip below instead of ending above it. */
+      .mini-msgs{ padding:.4rem .8rem; display:flex; flex-direction:column; gap:.5rem; flex:1; min-height:0; overflow:hidden; }
       .mini-day{ align-self:center; padding:.28rem .7rem; border-radius:99px; background:rgba(20,24,52,.85); color:#d9e6ff; border:1px solid rgba(255,255,255,.14);
         font-size:.64rem; font-weight:800; box-shadow:0 6px 18px rgba(0,0,0,.35); }
       .mini{ max-width:80%; padding:.55rem .75rem; border-radius:14px; font-size:.82rem; line-height:1.5; font-weight:600;
@@ -277,7 +288,7 @@
         padding-top:calc(.7rem + var(--sat));
       }
       .chat-head .avatar{ width:44px; height:44px; font-size:.95rem; }
-      .chat-head .ch-main{ flex:1; min-width:0; }
+      .chat-head .ch-main{ flex:1 1 auto; min-width:0; }
       .chat-head .ch-name{ font-weight:700; font-size:1.04rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
       .chat-head .ch-sub{ color:var(--dim); font-size:.8rem; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
       .back-btn{ display:none; }
@@ -527,6 +538,22 @@
         .back-btn{ display:inline-flex; }
         .msg{ max-width:84%; }
       }
+      /* Compact chat header on phone widths: with the back button shown,
+         the header's fixed pieces (back + avatar + five 44px action
+         buttons + gaps + padding ≈ 430px) once summed wider than the
+         phone screen itself, so the flexible name block was crushed to
+         a sliver and the last button fell off the edge. Slimmer
+         buttons/avatar and tighter gaps bring the fixed sum to ~290px,
+         so the name block always keeps a readable share of the row and
+         only ever truncates with an ellipsis when space truly runs out. */
+      @media (max-width: 560px){
+        .chat-head{ gap:.25rem; padding:.5rem; padding-top:calc(.5rem + var(--sat)); }
+        .chat-head .avatar{ width:34px; height:34px; font-size:.8rem; }
+        .chat-head .icon-btn{ width:2rem; height:2rem; border-radius:9px; flex:0 1 auto; min-width:1.85rem; }
+        .chat-head .icon-btn svg{ width:17px; height:17px; }
+        .chat-head .ch-name{ font-size:.95rem; }
+        .chat-head .ch-sub{ font-size:.74rem; }
+      }
       @media (prefers-reduced-motion: reduce){
         *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
         .msgs{ scroll-behavior:auto; }
@@ -582,7 +609,7 @@
                 <div class="phone-frame">
                   <div class="phone-screen">
                     <div class="phone-statusbar" aria-hidden="true">
-                      <span class="sb-time">7:02</span>
+                      <span class="sb-time" id="sb-time">7:02</span>
                       <div class="phone-notch"></div>
                       <span class="sb-icons">
                         <span class="sb-net">5G</span>
@@ -594,18 +621,27 @@
                     <!-- BEFORE: the raw, jumbled backup file -->
                     <div class="phone-raw" id="phone-before">
                       <div class="raw-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">WhatsApp Chat with Kunjan Thakor.txt</span></div>
-                      <pre>14/06/2025, 7:01 am - Messages and calls are end-to-end encrypted. Only people in this chat can read, listen to, or share them.
-14/06/2025, 7:02 am - <span class="hl">Kunjan Thakor:</span> Subah-subah baarish shuru ho gayi yaar
-14/06/2025, 7:05 am - <span class="hl">Ajay Parmar:</span> Yahaan bhi wahi haal hai, sadak par paanee bhar gaya hoga
-14/06/2025, 7:06 am - <span class="hl">Kunjan Thakor:</span> Haan, dopahar ko jakar dekh aaunga. Tum aa rahe ho?
-14/06/2025, 7:09 am - <span class="hl">Ajay Parmar:</span> Aata hoon, 11 baje chai ki dukaan par milte hain
-14/06/2025, 7:10 am - <span class="hl">Kunjan Thakor:</span> 👍
-14/06/2025, 6:48 pm - <span class="hl">Ajay Parmar:</span> Aaj match dekha? Aakhiri over mein to saans ruk gayi thi
-14/06/2025, 6:52 pm - <span class="hl">Kunjan Thakor:</span> Dekha! India jeet gayi, maza aa gaya
-15/06/2025, 9:15 am - <span class="hl">Kunjan Thakor:</span> Bike puncture ho gayi raaste mein 😤
-15/06/2025, 9:17 am - <span class="hl">Ajay Parmar:</span> Kahaan ho tum? Main aata hoon
-15/06/2025, 9:45 am - <span class="hl">Ajay Parmar:</span> IMG-20250615-WA0042.jpg (file attached)</pre>
-                      <div class="raw-more" id="raw-more">… 2,412 more lines in this file …</div>
+                      <pre>14/06/2025, 7:02 am - <span class="hl">Kunjan Thakor:</span> Kal milte hain?
+14/06/2025, 7:05 am - <span class="hl">Ajay Parmar:</span> Haan, pakka
+14/06/2025, 7:06 am - <span class="hl">Kunjan Thakor:</span> Chai piyenge saath
+14/06/2025, 7:09 am - <span class="hl">Ajay Parmar:</span> Done, 5 baje
+14/06/2025, 4:48 pm - <span class="hl">Kunjan Thakor:</span> Main nikal raha hoon
+14/06/2025, 4:50 pm - <span class="hl">Ajay Parmar:</span> Ruko, main bhi aata hoon
+14/06/2025, 4:52 pm - <span class="hl">Kunjan Thakor:</span> Dukaan band hone wali hai
+14/06/2025, 4:53 pm - <span class="hl">Ajay Parmar:</span> Bas 5 minute
+14/06/2025, 5:01 pm - <span class="hl">Kunjan Thakor:</span> Bas pahunch hi gaya
+14/06/2025, 5:04 pm - <span class="hl">Ajay Parmar:</span> Theek hai, main nikalta hoon
+14/06/2025, 5:06 pm - <span class="hl">Kunjan Thakor:</span> Dukaan par hi milna, wahin khada hoon
+14/06/2025, 6:15 pm - <span class="hl">Ajay Parmar:</span> Match shuru ho gaya hai
+14/06/2025, 6:17 pm - <span class="hl">Kunjan Thakor:</span> TV ke saamne baitha hoon main bhi
+14/06/2025, 6:20 pm - <span class="hl">Ajay Parmar:</span> Aakhiri over tak rukna padega aaj
+14/06/2025, 8:02 pm - <span class="hl">Kunjan Thakor:</span> Khana kha liya?
+14/06/2025, 8:05 pm - <span class="hl">Ajay Parmar:</span> Haan, abhi khaaya. Tumne?
+14/06/2025, 9:31 pm - <span class="hl">Kunjan Thakor:</span> Kal subah jaldi uthna hai mujhe
+14/06/2025, 9:33 pm - <span class="hl">Ajay Parmar:</span> Theek hai, so jaate hain. Kal baat hogi
+15/06/2025, 7:15 am - <span class="hl">Kunjan Thakor:</span> Uth gaya tu?
+15/06/2025, 7:18 am - <span class="hl">Ajay Parmar:</span> Haan, chai ban rahi hai</pre>
+                      <div class="raw-more" id="raw-more">… 2,403 more lines in this file …</div>
                     </div>
                     <!-- AFTER: the same chat, opened in ChatVault -->
                     <div class="phone-after-wrap hidden" id="phone-after">
@@ -630,6 +666,12 @@
                         <div class="mini out">Bas 5 minute<span class="mspace" style="width:58px"></span><span class="mt">4:53 pm <span class="ticks">✓✓</span></span></div>
                         <div class="mini in">Bas pahunch hi gaya<span class="mspace" style="width:44px"></span><span class="mt">5:01 pm</span></div>
                       </div>
+                    </div>
+                    <!-- Android 3-button navigation, inside the screen on both faces -->
+                    <div class="phone-navbar" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M14.8 5.2 6.4 12l8.4 6.8z"/></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="7.2"/></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5.4" y="5.4" width="13.2" height="13.2" rx="2.6"/></svg>
                     </div>
                   </div>
                 </div>
@@ -1646,10 +1688,11 @@ function buildGroupSample(){
       av.style.background = gradFor(chat.name);
       $("ch-name").textContent = chat.name;
       var realCount = chat.messages.filter(function(m){ return m.type !== "system"; }).length;
-      var lang = chatLang(chat);
+      /* Subtitle under the name is just the message count — no language
+         label (the user asked for it gone; language still shows in Stats). */
       $("ch-sub").textContent = isGroup(chat)
         ? chat.participants.join(", ")
-        : realCount.toLocaleString("en-IN") + " messages" + (lang ? " · " + lang : "");
+        : realCount.toLocaleString("en-IN") + " messages";
       mePickerOpenFor = null;
       renderMePicker(chat);
       renderMessages(chat, "");
@@ -2022,7 +2065,14 @@ function buildGroupSample(){
         if(att){
           var ext = att[1].split(".").pop().toLowerCase();
           m.type = "media";
-          m.kind = /jpe?g|png|gif|webp/.test(ext) ? "photo" : /mp4|mov/.test(ext) ? "video" : /mp3|opus|ogg/.test(ext) ? "audio" : "doc";
+          /* WhatsApp stickers are always .webp files (photos are .jpg/.png),
+             and some exports name the file with "sticker" in it — route both
+             to the Stickers tab, never Photos. GIFs match the "gif omitted"
+             rule above and also count as stickers. */
+          m.kind = /sticker/i.test(att[1]) || ext === "webp" || ext === "gif" ? "sticker"
+            : /jpe?g|png/.test(ext) ? "photo"
+            : /mp4|mov/.test(ext) ? "video"
+            : /mp3|opus|ogg/.test(ext) ? "audio" : "doc";
           m.text = att[1];
         }
       });
@@ -2383,13 +2433,26 @@ function buildGroupSample(){
     }
 
     /* ================= wiring ================= */
+    /* The phone preview's status-bar clock is a real clock: it shows the
+       visitor's own current time, like the status bar of the phone in
+       their hand, and re-checks every 15 seconds so the minute flips over. */
+    (function(){
+      var el = $("sb-time"); if(!el) return;
+      function tick(){
+        var d = new Date(), h = d.getHours() % 12; if(h === 0) h = 12;
+        var mi = d.getMinutes();
+        el.textContent = h + ":" + (mi < 10 ? "0" : "") + mi;
+      }
+      tick();
+      setInterval(tick, 15000);
+    })();
     $("btn-demo").addEventListener("click", loadDemo);
     /* Keep the phone preview's "… N more lines …" honest: it counts the
        built-in sample chat's real lines beyond the ones on screen. */
     (function(){
       var rm = $("raw-more");
       if(rm && DEMO_CHATS.length){
-        rm.textContent = "… " + (DEMO_CHATS[0].messages.length - 12).toLocaleString("en-IN") + " more lines in this file …";
+        rm.textContent = "… " + (DEMO_CHATS[0].messages.length - 21).toLocaleString("en-IN") + " more lines in this file …";
       }
     })();
     $("btn-before").addEventListener("click", function(){ setPhoneState("before"); });
