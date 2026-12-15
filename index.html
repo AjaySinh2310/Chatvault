@@ -1771,8 +1771,14 @@ function buildGroupSample(){
       var dateIn = $("flt-date");
       dateIn.value = "";
       if(chat.messages.length){
-        var firstD = chat.messages[0].d, lastD = chat.messages[0].d;
-        chat.messages.forEach(function(m){ if(m.d < firstD) firstD = m.d; if(m.d > lastD) lastD = m.d; });
+        /* Imported chats carry their span from the one import pass;
+           demo chats compute it here. No full 50k scan per open. */
+        var firstD = chat._firstD, lastD = chat._lastD;
+        if(!firstD){
+          firstD = chat.messages[0].d; lastD = chat.messages[0].d;
+          chat.messages.forEach(function(m){ if(m.d < firstD) firstD = m.d; if(m.d > lastD) lastD = m.d; });
+          chat._firstD = firstD; chat._lastD = lastD;
+        }
         dateIn.min = firstD;
         dateIn.max = lastD;
       } else {
@@ -1786,7 +1792,8 @@ function buildGroupSample(){
       av.textContent = initials(chat.name);
       av.style.background = gradFor(chat.name);
       $("ch-name").textContent = chat.name;
-      var realCount = chat.messages.filter(function(m){ return m.type !== "system"; }).length;
+      var realCount = chat._realCount != null ? chat._realCount
+        : (chat._realCount = chat.messages.filter(function(m){ return m.type !== "system"; }).length);
       /* Subtitle under the name is just the message count — no language
          label (the user asked for it gone; language still shows in Stats). */
       $("ch-sub").textContent = isGroup(chat)
@@ -1940,9 +1947,12 @@ function buildGroupSample(){
       var box = $("msgs");
       var total = chat.messages.length;
       var filtering = filtersActive();
-      var shownIdx = [];
-      chat.messages.forEach(function(m, i){ if(!filtering || msgMatchesFilter(m)) shownIdx.push(i); });
-      var n = shownIdx.length;
+      var shownIdx = null;
+      if(filtering){
+        shownIdx = [];
+        chat.messages.forEach(function(m, i){ if(msgMatchesFilter(m)) shownIdx.push(i); });
+      }
+      var n = filtering ? shownIdx.length : total;
       /* Windowed rendering: only renderLimit bubbles ever enter the DOM, no
          matter how large the chat is. winStart/winEnd are positions in
          shownIdx; winStart === null means "the latest window". */
@@ -1959,9 +1969,9 @@ function buildGroupSample(){
       if(winStart > 0){
         html += '<button type="button" class="load-earlier" id="btn-load-earlier">↑ Load earlier messages (' + winStart.toLocaleString("en-IN") + ' more)</button>';
       }
-      var lastDay = winStart > 0 ? chat.messages[shownIdx[winStart - 1]].d : "";
+      var lastDay = winStart > 0 ? chat.messages[filtering ? shownIdx[winStart - 1] : winStart - 1].d : "";
       for(var k = winStart; k < winEnd; k++){
-        var i = shownIdx[k];
+        var i = filtering ? shownIdx[k] : k;
         var m = chat.messages[i];
         if(m.d !== lastDay){ html += '<div class="day-chip">' + esc(fmtDay(m.d)) + '</div>'; lastDay = m.d; }
         html += bubbleHTML(chat, m, query, i);
@@ -2154,6 +2164,10 @@ function buildGroupSample(){
       });
       msgs.forEach(function(m){
         if(m.type !== "text") return;
+        /* Media-omitted labels are short and attachments carry the
+           "(file attached)" marker; long plain messages need no
+           lowercase scan. Keeps the 50k import pass light. */
+        if(m.text.length > 80 && m.text.indexOf("(file attached)") === -1) return;
         var low = m.text.trim().toLowerCase();
         var kindMap = [["image omitted","photo"],["photo omitted","photo"],["video omitted","video"],["audio omitted","audio"],["voice message omitted","audio"],["document omitted","doc"],["sticker omitted","sticker"],["gif omitted","sticker"]];
         for(var k = 0; k < kindMap.length; k++){
@@ -2187,10 +2201,15 @@ function buildGroupSample(){
       try{
         var msgs = parseExport(text);
         var real = msgs.filter(function(m){ return m.type !== "system"; });
-        if(real.length < 2){ importError("Couldn't find chat messages in that file. Make sure it's a WhatsApp chat export (.zip or .txt)."); return; }
+        if(real.length < 2){ importLoading(false); importError("Couldn't find chat messages in that file. Make sure it's a WhatsApp chat export (.zip or .txt)."); return; }
+        importLoading(false);
         err.textContent = "";
-        var seen = {}, parts = [];
-        real.forEach(function(m){ if(!seen[m.from]){ seen[m.from] = 1; parts.push(m.from); } });
+        var seen = {}, parts = [], firstD = "", lastD = "";
+        msgs.forEach(function(m){
+          if(m.type !== "system" && !seen[m.from]){ seen[m.from] = 1; parts.push(m.from); }
+          if(!firstD || m.d < firstD) firstD = m.d;
+          if(m.d > lastD) lastD = m.d;
+        });
         var nameFromFile = "";
         var nm = String(sourceName || "").match(/WhatsApp Chat with (.+?)\.(?:txt|zip)$/i);
         if(nm) nameFromFile = nm[1].trim();
@@ -2199,7 +2218,8 @@ function buildGroupSample(){
           me: parts.length ? parts[parts.length-1] : "",
           participants: parts,
           name: nameFromFile || (parts.length === 2 ? parts[0] : (parts.length > 2 ? "Group chat · " + parts.length + " people" : (parts[0] || "Imported chat"))),
-          messages: msgs
+          messages: msgs,
+          _realCount: real.length, _firstD: firstD, _lastD: lastD
         };
         if(!nameFromFile && parts.length === 2) chat.name = parts.filter(function(p){ return p !== chat.me; })[0] || parts[0];
         var attached = 0;
@@ -2221,6 +2241,7 @@ function buildGroupSample(){
           else toast("Imported. The ZIP also held " + mediaCount + " media file" + (mediaCount === 1 ? "" : "s") + " — the chat text is what opens here.");
         }
       }catch(e){
+        importLoading(false);
         importError("Something went wrong reading that file. Try exporting the chat again.");
       }
     }
@@ -2275,37 +2296,58 @@ function buildGroupSample(){
           return wanted[base] && e.usize > 0 && e.usize <= 26214400;
         }).slice(0, 240);
         var urls = {};
-        var chain = Promise.resolve();
-        mediaEntries.forEach(function(e){
-          chain = chain.then(function(){
-            return extractZipEntry(z, e).then(function(b){
-              var base = e.name.split("/").pop();
-              var ext = base.split(".").pop().toLowerCase();
-              var blob = new Blob([b], { type: MEDIA_MIME[ext] || "application/octet-stream" });
-              urls[base.toLowerCase()] = URL.createObjectURL(blob);
-            }).catch(function(){});
-          });
-        });
-        return chain.then(function(){ return { text:text, mediaCount:mediaCount, mediaUrls:urls }; });
+        /* Extract up to 4 media files at once. The old one-by-one chain
+           made a big ZIP (up to 240 files) finish every photo/video
+           before the chat could open — the main "chat loads slowly"
+           wait on a ~50,000-message export. */
+        var nextIdx = 0;
+        function worker(){
+          if(nextIdx >= mediaEntries.length) return Promise.resolve();
+          var e = mediaEntries[nextIdx++];
+          return extractZipEntry(z, e).then(function(b){
+            var base = e.name.split("/").pop();
+            var ext = base.split(".").pop().toLowerCase();
+            var blob = new Blob([b], { type: MEDIA_MIME[ext] || "application/octet-stream" });
+            urls[base.toLowerCase()] = URL.createObjectURL(blob);
+          }).catch(function(){}).then(worker);
+        }
+        var workers = [];
+        for(var w = 0; w < Math.min(4, mediaEntries.length); w++) workers.push(worker());
+        return Promise.all(workers).then(function(){ return { text:text, mediaCount:mediaCount, mediaUrls:urls }; });
       });
+    }
+    function importLoading(on){
+      var err = $("dz-error");
+      if(on){
+        if(!$("view-app").classList.contains("hidden")) toast("Opening your chat…");
+        else { err.style.color = "var(--dim)"; err.textContent = "Opening your chat…"; }
+      } else { err.style.color = ""; if(err.textContent === "Opening your chat…") err.textContent = ""; }
     }
     function importFile(file){
       if(!file) return;
+      importLoading(true);
+      /* Let the loading note paint before the synchronous parse of a
+         ~50,000-message export blocks the main thread. */
+      setTimeout(function(){ importFileNow(file); }, 30);
+    }
+    function importFileNow(file){
       if(/\.zip$/i.test(file.name)){
         file.arrayBuffer().then(unzipChatText).then(function(res){
           finishImport(res.text, file.name, res.mediaCount, res.mediaUrls);
         }).catch(function(){
+          importLoading(false);
           importError("Couldn't read that ZIP. Make sure it's the .zip WhatsApp gives you from Export chat.");
         });
         return;
       }
       if(!/\.txt$/i.test(file.name) && file.type !== "text/plain"){
+        importLoading(false);
         importError("That doesn't look like a .zip or .txt export — in WhatsApp choose Export chat.");
         return;
       }
       var reader = new FileReader();
       reader.onload = function(){ finishImport(String(reader.result || ""), file.name, 0); };
-      reader.onerror = function(){ importError("Couldn't read that file."); };
+      reader.onerror = function(){ importLoading(false); importError("Couldn't read that file."); };
       reader.readAsText(file);
     }
 
