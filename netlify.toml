@@ -1,0 +1,3 @@
+[build]
+  command = "base64 -d assets/og-image.png.b64 > assets/og-image.png && rm assets/og-image.png.b64"
+  publish = "."
